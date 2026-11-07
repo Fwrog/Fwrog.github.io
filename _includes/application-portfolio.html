@@ -21,9 +21,8 @@
 <section class="portfolio-section" id="education"><h2>{{ t.education_title }}</h2><div class="education-row"><span>2025–2027</span><div><strong><a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a></strong><p>{{ t.poly }}</p></div></div><div class="education-row"><span>2021–2025</span><div><strong><a href="https://www.swjtu.edu.cn/">Southwest Jiaotong University</a></strong><p>{{ t.swjtu }}</p></div></div></section>
 <section class="portfolio-section publications-section" id="publications" aria-labelledby="publications-title">
   <header class="section-heading"><h2 id="publications-title">{{ t.publications }}</h2></header>
-  <div class="publication-groups"><div class="status-column"><h3>{{ t.published }} · 02</h3><ol class="publication-list">
+  <div class="publication-groups"><div class="status-column"><h3>{{ t.published }} · 01</h3><ol class="publication-list">
     <li>W. Fan, J. Xiao, <strong>Y. Wu</strong>, et al. “A Review of Optimization Methods for Low-Altitude Aircraft Operations.” <em>Journal of Transportation Engineering and Information</em>, 23(3), 37–59, 2025. <a href="https://doi.org/10.19961/j.cnki.1672-4747.2025.06.044">DOI ↗</a></li>
-    <li><strong>Y. Wu</strong>. “Research Progress of Urban Ecological Evaluation Methods Based on Remote Sensing Indexes.” <em>Highlights in Science, Engineering and Technology</em>, 108, 27–33, 2024. <a href="https://doi.org/10.54097/rm8c6t44">DOI ↗</a></li>
   </ol></div></div>
 <details class="manuscripts"><summary>{{ t.preparation }} · 3</summary><ul class="publication-list"><li>Target-level Multi-view RGB-D Quantification of Concrete Cracks and Spalling.</li><li>From Photographic Diagnosis to Disease Trajectories: An Integrated Artificial Intelligence Framework for Oral Potentially Malignant Disorders.</li><li>Machine Learning in Alzheimer’s Disease: A Comprehensive Review of Methods, Data Modalities, and Future Directions.</li></ul></details>
 </section>
@@ -32,19 +31,19 @@
   <header class="section-heading"><h2 id="selected-work-title">{{ t.research_title }}</h2></header>
   {% for project in t.research %}
   <article class="research-case" id="project-{{ project.id }}">
-    <div class="research-copy"><p class="project-domain">{{ project.meta }}</p><h3>{{ project.title }}</h3><p class="case-subtitle">{{ project.subtitle }}</p><dl class="project-brief"><div><dt>{{ t.labels[0] }}</dt><dd>{{ project.q }}</dd></div><div><dt>{{ t.labels[1] }}</dt><dd>{{ project.method }}</dd></div><div><dt>{{ t.labels[2] }}</dt><dd>{{ project.result }}</dd></div></dl></div>
+    <div class="research-copy"><p class="project-domain">{{ project.meta }}</p><h3>{{ project.title }}</h3><p class="case-subtitle">{{ project.subtitle }}</p><ul class="project-brief"><li>{{ project.q }}</li><li>{{ project.method }}</li><li>{{ project.result }}</li></ul></div>
   </article>
   {% endfor %}
-<div class="research-archive">{% for project in t.other %}<article id="project-{{ project.id }}"><p class="project-domain">{{ project.meta }}</p><h3>{{ project.title }}</h3><dl class="project-brief"><div><dt>{{ t.labels[0] }}</dt><dd>{{ project.q }}</dd></div><div><dt>{{ t.labels[1] }}</dt><dd>{{ project.method }}</dd></div><div><dt>{{ t.labels[2] }}</dt><dd>{{ project.result }}</dd></div></dl></article>{% endfor %}</div>
+<div class="research-archive">{% for project in t.other %}<article id="project-{{ project.id }}"><p class="project-domain">{{ project.meta }}</p><h3>{{ project.title }}</h3><ul class="project-brief"><li>{{ project.q }}</li><li>{{ project.method }}</li><li>{{ project.result }}</li></ul></article>{% endfor %}</div>
 </section>
 
 <section class="portfolio-section selected-work" id="builds" aria-labelledby="builds-title">
   <header class="section-heading"><h2 id="builds-title">{{ t.build_title }}</h2></header>
   <article class="project-proof" id="project-film">
-    <div class="project-story"><p class="project-domain">{{ t.film_meta }}</p><h3>{{ t.film_title }}</h3><dl class="project-brief"><div><dt>{{ t.labels[0] }}</dt><dd>{{ t.film_q }}</dd></div><div><dt>{{ t.labels[1] }}</dt><dd>{{ t.film_method }}</dd></div><div><dt>{{ t.labels[2] }}</dt><dd>{{ t.film_result }}</dd></div></dl><p class="project-links"><a href="https://fwrog.github.io/HKFilmMap/{% if include.lang == 'zh' %}?lang=zh{% endif %}">{{ t.film_web }} ↗</a><a href="https://github.com/Fwrog/HKFilmMap">{{ t.repo }} ↗</a><a href="https://fwrog.github.io/HKFilmMap/report/HKFilmMap_Project_Report_Public.pdf">{{ t.film_report }} ↗</a><a href="https://github.com/Fwrog/HKFilmMap/blob/master/docs/media/demo.mp4">{{ t.demo }} ↗</a><a href="https://fwrog.github.io/HKFilmMap/project.html{% if include.lang == 'zh' %}?lang=zh{% endif %}">{{ t.documentation }} ↗</a></p></div>
+    <div class="project-story"><p class="project-domain">{{ t.film_meta }}</p><h3>{{ t.film_title }}</h3><ul class="project-brief"><li>{{ t.film_q }}</li><li>{{ t.film_method }}</li><li>{{ t.film_result }}</li></ul><p class="project-links"><a href="https://fwrog.github.io/HKFilmMap/{% if include.lang == 'zh' %}?lang=zh{% endif %}">{{ t.film_web }} ↗</a><a href="https://github.com/Fwrog/HKFilmMap">{{ t.repo }} ↗</a><a href="https://fwrog.github.io/HKFilmMap/report/HKFilmMap_Project_Report_Public.pdf">{{ t.film_report }} ↗</a><a href="https://github.com/Fwrog/HKFilmMap/blob/master/docs/media/demo.mp4">{{ t.demo }} ↗</a><a href="https://fwrog.github.io/HKFilmMap/project.html{% if include.lang == 'zh' %}?lang=zh{% endif %}">{{ t.documentation }} ↗</a></p></div>
   </article>
   <article class="project-proof project-proof--reverse" id="project-gee">
-    <div class="project-story"><p class="project-domain">{{ t.skill_meta }}</p><h3>{{ t.skill_title }}</h3><dl class="project-brief"><div><dt>{{ t.labels[0] }}</dt><dd>{{ t.skill_q }}</dd></div><div><dt>{{ t.labels[1] }}</dt><dd>{{ t.skill_method }}</dd></div><div><dt>{{ t.labels[2] }}</dt><dd>{{ t.skill_result }}</dd></div></dl><p class="project-links"><a href="https://github.com/Fwrog/gee-agent-skill">{{ t.repo }} ↗</a><a href="https://github.com/Fwrog/gee-agent-skill/blob/main/docs/validation/hk_ndvi_product_intercomparison_v03.md">{{ t.report }} ↗</a></p></div>
+    <div class="project-story"><p class="project-domain">{{ t.skill_meta }}</p><h3>{{ t.skill_title }}</h3><ul class="project-brief"><li>{{ t.skill_q }}</li><li>{{ t.skill_method }}</li><li>{{ t.skill_result }}</li></ul><p class="project-links"><a href="https://github.com/Fwrog/gee-agent-skill">{{ t.repo }} ↗</a><a href="https://github.com/Fwrog/gee-agent-skill/blob/main/docs/validation/hk_ndvi_product_intercomparison_v03.md">{{ t.report }} ↗</a></p></div>
   </article>
 </section>
 
