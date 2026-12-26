@@ -1,0 +1,134 @@
+---
+layout: editorial
+---
+{% assign lang = page.lang_key | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign item = site.data.site.research | where: "id", page.research_id | first %}
+{% assign d = item.page[lang] %}
+{% assign title_key = 'title_' | append: lang %}{% assign dek_key = 'dek_' | append: lang %}{% assign why_key = 'why_' | append: lang %}
+{% assign period_key = 'period_' | append: lang %}{% assign role_key = 'role_' | append: lang %}
+{% assign advisor_key = 'advisor_' | append: lang %}{% assign steps_key = 'steps_' | append: lang %}
+{% assign tags_key = 'tags_' | append: lang %}{% assign metric_key = 'metric_label_' | append: lang %}
+{% assign back = base | append: '/research/' | relative_url %}
+
+<div class="wrap page-head">
+  <div>
+    <p class="kicker"><a href="{{ back }}">{% if zh %}研究{% else %}Research{% endif %}</a> · {{ item[period_key] }}</p>
+    <h1 class="page-head__title">{{ item[title_key] }}</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{{ item[dek_key] }}</p>
+  </div>
+  <div class="page-head__meta">
+    <p>{{ item[role_key] }}</p>
+    <p>{% if item.advisor_url %}<a href="{{ item.advisor_url }}" rel="noopener">{{ item[advisor_key] }}</a>{% else %}{{ item[advisor_key] }}{% endif %}</p>
+    <p>{{ item[tags_key] | join: " · " }}</p>
+  </div>
+</div>
+
+<div class="wrap article-layout">
+  <nav class="contents" aria-label="{% if zh %}本页目录{% else %}On this page{% endif %}">
+    <p>{% if zh %}本页目录{% else %}Contents{% endif %}</p>
+    <ol>
+      <li><a href="#motivation">{% if zh %}为什么做{% else %}Motivation{% endif %}</a></li>
+      <li><a href="#approach">{% if zh %}方法{% else %}Approach{% endif %}</a></li>
+      <li><a href="#results">{% if zh %}结果{% else %}Results{% endif %}</a></li>
+      <li><a href="#demo">{% if zh %}交互演示{% else %}Demo{% endif %}</a></li>
+      <li><a href="#limits">{% if zh %}局限{% else %}Limits{% endif %}</a></li>
+      <li><a href="#links">{% if zh %}论文与链接{% else %}Paper &amp; links{% endif %}</a></li>
+    </ol>
+  </nav>
+
+  <article class="article">
+    <section class="section-block" id="motivation">
+      <span class="section-block__index num">01</span>
+      <h2>{% if zh %}为什么做这个{% else %}Why this exists{% endif %}</h2>
+      <p class="pull">{% if zh %}{{ d.question }}{% else %}{{ d.question }}{% endif %}</p>
+      {% for para in d.motivation %}<p>{{ para }}</p>{% endfor %}
+    </section>
+
+    <section class="section-block" id="approach">
+      <span class="section-block__index num">02</span>
+      <h2>{% if zh %}方法{% else %}Approach{% endif %}</h2>
+      <p>{{ d.approach }}</p>
+      <ol class="steps steps--large" aria-label="{% if zh %}方法步骤{% else %}Method steps{% endif %}">
+        {% for step in item[steps_key] %}<li><span class="steps__n num">{{ forloop.index }}</span>{{ step }}</li>{% endfor %}
+      </ol>
+      {% include editorial/schematic.html id=item.id lang=lang %}
+      <p class="schematic__label">{% if zh %}▲ 方法示意图，用于说明流程结构，不是实验图或实测结果。{% else %}▲ Method schematic: drawn to explain the structure of the pipeline. It is not an experimental figure or measured output.{% endif %}</p>
+    </section>
+
+    <section class="section-block" id="results">
+      <span class="section-block__index num">03</span>
+      <h2>{% if zh %}结果{% else %}Results{% endif %}</h2>
+      <div class="results">
+        {% for r in item.results %}
+        <div class="result">
+          <span class="result__value">{{ r.value }}{% if r.unit != '' %}<small>{{ r.unit }}</small>{% endif %}</span>
+          <span class="result__label">{% if zh %}{{ r.label_zh }}{% else %}{{ r.label_en }}{% endif %}</span>
+          <span class="result__cond">{% if zh %}{{ r.cond_zh }}{% else %}{{ r.cond_en }}{% endif %}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <p>{{ d.results_note }}</p>
+    </section>
+
+    <section class="section-block" id="demo">
+      <span class="section-block__index num">04</span>
+      <h2>{% if zh %}交互演示{% else %}Interactive demo{% endif %}</h2>
+      <h3>{{ d.demo_title }}</h3>
+      <p>{{ d.demo_text }}</p>
+      {% include editorial/demo.html id=item.id lang=lang %}
+      <p class="schematic__label">{% if zh %}示意演示：数值由页面内的简单模型即时计算，仅用于解释概念。{% else %}Schematic demo: values are computed live from a simple model in the page, to explain the idea only.{% endif %}</p>
+    </section>
+
+    <section class="section-block" id="limits">
+      <span class="section-block__index num">05</span>
+      <h2>{% if zh %}局限{% else %}Limitations{% endif %}</h2>
+      <ul class="limits">
+        {% for lim in d.limitations %}<li>{{ lim }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="section-block" id="links">
+      <span class="section-block__index num">06</span>
+      <h2>{% if zh %}论文与链接{% else %}Paper &amp; links{% endif %}</h2>
+      {% if item.id == 'rgbd' %}
+      <p>{% if zh %}相关稿件《Target-level Multi-view RGB-D Quantification of Concrete Cracks and Spalling》正在准备中，暂无论文链接。{% else %}The related manuscript, “Target-level Multi-view RGB-D Quantification of Concrete Cracks and Spalling”, is in preparation — there is no paper link yet.{% endif %}</p>
+      <ul class="link-list">
+        <li><a href="https://www.polyu.edu.hk/cee/people/academic-staff/dr-rongpan-hu/?sc_lang=en" rel="noopener">Dr. Rongpan Hu ↗</a></li>
+        <li><a href="{{ base | append: '/research/#rgbd' | relative_url }}">{% if zh %}回到研究总览{% else %}Back to research overview{% endif %}</a></li>
+      </ul>
+      {% elsif item.id == 'railway' %}
+      <p>{% if zh %}这是本科阶段的科研训练项目，没有公开论文；方法与结果以上文为准。{% else %}This was an undergraduate research training project with no public paper; the description above is the record.{% endif %}</p>
+      <ul class="link-list">
+        <li><a href="https://faculty.swjtu.edu.cn/chenmin/zh_CN/index.htm" rel="noopener">Prof. Min Chen ↗</a></li>
+        <li><a href="{{ base | append: '/research/#railway' | relative_url }}">{% if zh %}回到研究总览{% else %}Back to research overview{% endif %}</a></li>
+      </ul>
+      {% elsif item.id == 'urban' %}
+      <p>{% if zh %}项目仍在进行中，暂无论文或代码链接；435 个视图级候选是中间结果。{% else %}The project is ongoing; there is no paper or code link yet. The 435 view-level candidates are intermediate results.{% endif %}</p>
+      <ul class="link-list">
+        <li><a href="https://www.geo-gift-lab.com/" rel="noopener">GIFT Lab ↗</a></li>
+        <li><a href="https://www.geo-gift-lab.com/people" rel="noopener">Prof. Xiao Li ↗</a></li>
+        <li><a href="{{ base | append: '/research/#urban' | relative_url }}">{% if zh %}回到研究总览{% else %}Back to research overview{% endif %}</a></li>
+      </ul>
+      {% endif %}
+    </section>
+  </article>
+</div>
+
+<nav class="wrap pager" aria-label="{% if zh %}其他研究项目{% else %}Other research{% endif %}">
+  {% assign idx = 0 %}
+  {% for r in site.data.site.research %}
+    {% if r.id == item.id %}{% assign idx = forloop.index0 %}{% endif %}
+  {% endfor %}
+  {% assign prev_i = idx | minus: 1 %}
+  {% assign next_i = idx | plus: 1 %}
+  {% if idx > 0 %}{% assign prev = site.data.site.research[prev_i] %}
+  <a class="pager__link" href="{{ base }}/research/{{ prev.slug }}/"><span>{% if zh %}上一个项目{% else %}Previous project{% endif %}</span><strong>{{ prev[title_key] }}</strong></a>
+  {% else %}<span></span>{% endif %}
+  {% if next_i < site.data.site.research.size %}{% assign next = site.data.site.research[next_i] %}
+  <a class="pager__link pager__link--next" href="{{ base }}/research/{{ next.slug }}/"><span>{% if zh %}下一个项目{% else %}Next project{% endif %}</span><strong>{{ next[title_key] }}</strong></a>
+  {% endif %}
+</nav>

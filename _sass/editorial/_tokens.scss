@@ -1,0 +1,74 @@
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/portfolio/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/portfolio/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Paper and ink: a harbour-green family shared with HKFilmMap. */
+  --paper: #f5faf7;
+  --paper-2: #edf5f0;
+  --surface: #fbfdfb;
+  --ink: #1d2d26;
+  --ink-2: #2f4038;
+  --muted: #48574e;
+  --faint: #5f6d64;
+  --rule: #d4ded7;
+  --rule-2: #b8c9bf;
+
+  --accent: #1a4336;
+  --accent-2: #23594a;
+  --mint: #c8e7d3;
+
+  /* The single route signal: vermilion, used only for the path and the active stop. */
+  --route: #a73920;
+  --route-ink: #8c2c16;
+
+  --land: #e9f2ec;
+  --coast: #b3c9bd;
+  --water: #dcecec;
+  --graticule: #c4d7cd;
+
+  --font-display: "Newsreader", "Songti SC", "STSong", "SimSun", ui-serif, serif;
+  --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, sans-serif;
+
+  --measure: 34rem;
+  --measure-wide: 44rem;
+  --page-max: 74rem;
+  --gutter: clamp(1.15rem, 4.6vw, 3.5rem);
+  --rail: 7.5rem;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-meta: 0.78rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.15rem, 1.6vw, 1.32rem);
+  --text-h3: clamp(1.3rem, 1.8vw, 1.5rem);
+  --text-h2: clamp(1.6rem, 2.4vw, 2rem);
+  --text-h1: clamp(2.6rem, 5.4vw, 4.3rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 220ms;
+}

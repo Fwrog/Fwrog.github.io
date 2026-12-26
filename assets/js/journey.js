@@ -11,7 +11,7 @@
   };
   el.querySelector('.map-fallback').remove();
   const styles = getComputedStyle(document.body);
-  const accent = styles.getPropertyValue('--color-accent').trim();
+  const routeColor = styles.getPropertyValue('--route').trim();
   const map = L.map(el, {scrollWheelZoom: false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
@@ -34,7 +34,7 @@
       );
     });
     L.polyline(points.map(point => map.unproject(point, 0)), {
-      color: accent, weight: 1.6, opacity: 0.8, smoothFactor: 0, interactive: false
+      color: routeColor, weight: 1.6, opacity: 0.8, smoothFactor: 0, interactive: false
     }).addTo(map);
     const angle = Math.atan2(points[19].y - points[17].y, points[19].x - points[17].x) * 180 / Math.PI;
     L.marker(map.unproject(points[18], 0), {

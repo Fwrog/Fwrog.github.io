@@ -1,0 +1,442 @@
+/* ---------- Shared editorial components ---------- */
+
+.wrap {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.bleed-right {
+  margin-right: calc(-1 * var(--gutter));
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: var(--measure-wide);
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  color: var(--faint);
+  margin: 0 0 var(--space-3);
+  line-height: 1.4;
+}
+
+.kicker a {
+  color: inherit;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* Text links that read as a quiet instruction, not a button. */
+.link-arrow {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-2);
+  padding-bottom: 0.1em;
+  white-space: nowrap;
+}
+
+.link-arrow::after {
+  content: "\2192";
+  margin-left: 0.45em;
+  transition: margin-left var(--dur) var(--ease);
+}
+
+.link-arrow:hover {
+  color: var(--route-ink);
+  border-bottom-color: currentColor;
+}
+
+.link-arrow:hover::after {
+  margin-left: 0.75em;
+}
+
+/* ---------- Rows: the one geometry used across the site ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-6);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+
+.row--last {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row__rail {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--faint);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.22rem;
+}
+
+.row__rail p {
+  margin: 0;
+}
+
+.row__rail .rail-strong {
+  color: var(--ink-2);
+}
+
+.row__body {
+  max-width: var(--measure-wide);
+}
+
+.row__body > :last-child {
+  margin-bottom: 0;
+}
+
+.row__title {
+  margin: 0 0 var(--space-2);
+}
+
+.row__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row__title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 0.22em;
+}
+
+.row__note {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure-wide);
+}
+
+/* The question that opens every entry: first person, one sentence. */
+.row__why {
+  margin: 0 0 var(--space-3);
+}
+
+.row__facts {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row__facts li {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.row__facts .k {
+  color: var(--faint);
+  font-size: var(--text-xs);
+}
+
+.row__actions a { padding-block: 0.3rem; }
+
+.row__actions {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+}
+
+/* Section heading: a phrase plus an optional aside, on a hairline. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-4);
+}
+
+.section-head h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  letter-spacing: 0;
+}
+
+.section-head p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--faint);
+  max-width: 34ch;
+}
+
+.section-head + .row {
+  border-top: 0;
+}
+
+/* ---------- Figures ---------- */
+
+figure {
+  margin: var(--space-6) 0;
+}
+
+figure img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+figcaption {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--faint);
+  line-height: 1.55;
+  margin-top: var(--space-3);
+  max-width: 62ch;
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+figcaption::before {
+  content: "";
+  flex: 0 0 1.5rem;
+  border-top: 1px solid var(--rule-2);
+  transform: translateY(-0.35em);
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+.figure-grid figure {
+  margin: 0;
+}
+
+/* Schematic diagrams drawn as inline SVG: explicitly labelled as schematics. */
+.schematic {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  padding: var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+.schematic svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.schematic__label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--faint);
+  margin-top: var(--space-4);
+  display: block;
+}
+
+/* ---------- Tags / status marks (text, not pills) ---------- */
+
+.status {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  border-left: 2px solid var(--mint);
+  padding-left: 0.6rem;
+  line-height: 1.45;
+  display: inline-block;
+}
+
+.status--published {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Links list, used for public work ---------- */
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.link-list li {
+  margin: 0;
+}
+
+.link-list a {
+  color: var(--accent);
+  text-decoration-color: var(--rule-2);
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+/* ---------- Small print blocks ---------- */
+
+.note-box {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-4);
+  margin-top: var(--space-6);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: var(--measure-wide);
+}
+
+.note-box p {
+  margin: 0 0 var(--space-2);
+}
+
+/* ---------- Pull quote ---------- */
+
+.pull {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  max-width: 28ch;
+  margin: var(--space-7) 0;
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--rule-2);
+}
+
+/* ---------- Dialog (WeChat) ---------- */
+
+.ed-dialog {
+  border: 1px solid var(--rule);
+  padding: 0;
+  max-width: min(24rem, calc(100vw - 2rem));
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -30px rgba(29, 45, 38, 0.45);
+}
+
+.ed-dialog::backdrop {
+  background: rgba(29, 45, 38, 0.34);
+}
+
+.ed-dialog__inner {
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+
+.ed-dialog img {
+  width: 100%;
+}
+
+.ed-dialog p {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: var(--space-3) 0 0;
+}
+
+.ed-dialog__close {
+  display: block;
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.ed-dialog__close:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--route-ink);
+}
+
+/* ---------- Background sections that need a hairline grid ---------- */
+
+.band {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+@media (max-width: 780px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+  }
+  .row__rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    padding-top: 0;
+  }
+  .row__rail p + p::before {
+    content: "/";
+    color: var(--rule-2);
+    margin-right: 1rem;
+  }
+  .section-head {
+    padding-top: var(--space-6);
+  }
+}
+
+/* ---------- Inline dialog (shared) ---------- */
+.ed-dialog-wrap { max-width: var(--measure-wide); }
+
+/* ---------- Hit areas for inline links in small text ----------
+   The padding brings the tap target up to at least 24px; the negative margin
+   gives the space back, so line spacing does not change. */
+.kicker a,
+.pub__venue a,
+.row__note a,
+.atlas-lower__col p a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  margin-block: -0.4rem;
+}
+
+.ed-dialog img {
+  display: block;
+  height: auto;
+}

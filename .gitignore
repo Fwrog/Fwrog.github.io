@@ -3,3 +3,8 @@ push.sh
 .DS_Store
 .bundle/
 vendor/
+.sass-cache/
+/redesign-preview/
+/images/projects/hkfilmmap-web.png
+/_application/MATERIALS_PLAN.md
+/_application/SOURCES.md

@@ -1,0 +1,130 @@
+{% comment %}
+  HKFilmMap project page: real catalogue subset (57 mapped places, 85 map-visible scenes)
+  drawn over the self-hosted Natural Earth Pearl River Delta geometry. No tile server.
+{% endcomment %}
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign films = site.data.films %}
+{% assign g = site.data.geo.pearl %}
+
+<div class="wrap page-head">
+  <div>
+    <p class="kicker"><a href="{{ base | append: '/projects/' | relative_url }}">{% if zh %}项目{% else %}Projects{% endif %}</a> · PolyU LSGI541 · 2025/26</p>
+    <h1 class="page-head__title">HKFilmMap</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{% if zh %}一个 香港 电影取景地地图：68 部电影、97 个地点、142 条场景记录。课程作业是 Android 应用，后来我又把它扩展成双语 Web 地图，并加入可编辑行程和个人地点笔记。{% else %}A film-location atlas of Hong Kong: 68 films, 97 places, 142 scene records. The assessed coursework was an Android app; I later extended it into a bilingual Web atlas with editable itineraries and personal place notes.{% endif %}</p>
+  </div>
+  <div class="page-head__meta">
+    <p>{% if zh %}课程：理大 LSGI541{% else %}Course: PolyU LSGI541{% endif %}</p>
+    <p>{% if zh %}团队：吴艺楷、Yu Cai、Anran Chen、Junkai Meng{% else %}Team: Yikai Wu, Yu Cai, Anran Chen, Junkai Meng{% endif %}</p>
+    <p>{% if zh %}我的分工：代码、算法与数据库；报告统筹{% else %}My part: coding, algorithms &amp; database; report lead{% endif %}</p>
+  </div>
+</div>
+
+<section class="wrap" aria-labelledby="map-h">
+  <header class="section-head">
+    <h2 id="map-h">{% if zh %}目录里的 57 个可上图地点{% else %}The 57 mapped places in the catalogue{% endif %}</h2>
+    <p>{% if zh %}筛选类型或搜索地点；点选图钉或列表查看相关电影。底图为 Natural Earth 1:10m。{% else %}Filter by genre or search a place; select a pin or a row to see its films. Basemap: Natural Earth 1:10m.{% endif %}</p>
+  </header>
+
+  <script type="application/json" id="filmmap-data">{{ site.data.films | jsonify }}</script>
+  <div class="film-layout" data-filmmap data-lang="{{ lang }}">
+    <div class="film-layout__map">
+      <svg class="film-map" viewBox="0 0 {{ g.w }} {{ g.h }}" role="img" aria-label="{% if zh %}HKFilmMap 中 57 个可上图地点的分布示意图{% else %}Distribution of the 57 mapped HKFilmMap places{% endif %}" preserveAspectRatio="xMidYMid slice">
+        <rect class="map-water" x="0" y="0" width="{{ g.w }}" height="{{ g.h }}"/>
+        {% for poly in g.land %}<path class="map-land" fill-rule="evenodd" d="{% for ring in poly %}{{ ring }}{% endfor %}"/>{% endfor %}
+        {% for line in g.grat %}<path class="map-grat" d="{{ line.d }}"/>{% endfor %}
+        <g class="film-pins">
+          {% for p in films.places %}
+          {% assign gen = p.genres | join: "|" %}
+          <g class="film-pin{% if p.scenes >= 3 %} film-pin--many{% endif %}" data-pin="{{ p.id }}" data-genres="{{ gen }}" data-name="{{ p.en | escape }} {{ p.zh | escape }} {{ p.de | escape }}" tabindex="0" role="button" aria-label="{{ p.en }} · {{ p.scenes }} {% if zh %}场{% else %}scenes{% endif %}">
+            <circle cx="{{ p.x }}" cy="{{ p.y }}" r="{% if p.scenes >= 3 %}4.2{% else %}3.2{% endif %}"/>
+            {% if p.scenes >= 4 %}<text x="{{ p.x }}" y="{{ p.y | minus: 8 }}" text-anchor="middle">{{ p.scenes }}</text>{% endif %}
+          </g>
+          {% endfor %}
+        </g>
+      </svg>
+      <p class="plate__credit">{% if zh %}底图：Natural Earth 1:10m（公有领域）· 地点坐标来自 HKFilmMap 目录{% else %}Basemap: Natural Earth 1:10m (public domain) · place coordinates from the HKFilmMap catalogue{% endif %}</p>
+    </div>
+
+    <div class="film-layout__panel">
+      <div class="film-panel__head">
+        <h2>{% if zh %}地点{% else %}Places{% endif %}</h2>
+        <p>{% if zh %}57 个有坐标的地点 · 85 条可上图场景{% else %}57 places with coordinates · 85 map-visible scenes{% endif %}</p>
+        <label class="film-search"><span class="visually-hidden">{% if zh %}搜索地点{% else %}Search places{% endif %}</span><input type="search" data-film-search placeholder="{% if zh %}搜索地点或片区…{% else %}Search a place or district…{% endif %}" autocomplete="off"></label>
+      </div>
+      <div class="genre-bar" role="group" aria-label="{% if zh %}按电影类型筛选{% else %}Filter by film genre{% endif %}">
+        <button type="button" data-genre="" aria-pressed="true">{% if zh %}全部{% else %}All{% endif %} <span class="num">57</span></button>
+        <button type="button" data-genre="Crime" aria-pressed="false">{% if zh %}犯罪{% else %}Crime{% endif %} <span class="num">27</span></button>
+        <button type="button" data-genre="Romance" aria-pressed="false">{% if zh %}爱情{% else %}Romance{% endif %} <span class="num">16</span></button>
+        <button type="button" data-genre="Action" aria-pressed="false">{% if zh %}动作{% else %}Action{% endif %} <span class="num">15</span></button>
+        <button type="button" data-genre="Comedy" aria-pressed="false">{% if zh %}喜剧{% else %}Comedy{% endif %} <span class="num">7</span></button>
+      </div>
+      <ul class="film-list" data-film-list>
+        {% for p in films.places %}
+        <li>
+          <button type="button" class="film-place" data-place="{{ p.id }}" data-genres="{{ p.genres | join: '|' }}" data-name="{{ p.en | escape }} {{ p.zh | escape }} {{ p.de | escape }} {{ p.dz | escape }}" aria-current="false">
+            <span class="film-place__name">{% if zh %}{{ p.zh }}{% else %}{{ p.en }}{% endif %}</span>
+            <span class="film-place__meta">{% if zh %}{{ p.dz }}{% else %}{{ p.de }}{% endif %}{% if p.dz or p.de %} · {% endif %}{{ p.scenes }} {% if zh %}场{% else %}scenes{% endif %} · {{ p.films | size }} {% if zh %}部{% else %}films{% endif %}</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="film-note" data-film-count aria-live="polite">{% if zh %}显示 57 / 57 个地点。{% else %}Showing 57 of 57 places.{% endif %}</p>
+    </div>
+  </div>
+
+  <div class="film-detail" data-film-detail hidden>
+    <div class="film-detail__head">
+      <p class="kicker">{% if zh %}地点{% else %}Place{% endif %}</p>
+      <h3 data-film-title></h3>
+      <p class="film-detail__meta" data-film-meta></p>
+      <button type="button" class="film-detail__close" data-film-close aria-label="{% if zh %}关闭详情{% else %}Close details{% endif %}">×</button>
+    </div>
+    <ul class="film-detail__films" data-film-films></ul>
+  </div>
+
+  <div class="note-box">
+    <p><strong>{% if zh %}关于数据{% else %}About the data{% endif %}</strong></p>
+    <p>{% if zh %}目录共 68 部电影、97 条地点记录、142 条场景记录，其中 85 条场景对应 57 个有坐标的地点。这些是目录规模，不代表每条电影—地点关联都经过独立核验；另有 40 条地点记录没有坐标，因此不在这张图上。{% else %}The catalogue holds 68 films, 97 place records and 142 scene records; 85 scenes connect to 57 places with coordinates. These are catalogue counts, not evidence that every film–location association has been independently verified. Another 40 place records have no coordinates and are therefore not on this map.{% endif %}</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="how-h">
+  <header class="section-head">
+    <h2 id="how-h">{% if zh %}它是怎么做的{% else %}How it is put together{% endif %}</h2>
+  </header>
+  <div class="row">
+    <div class="row__rail"><p>{% if zh %}数据模型{% else %}Data model{% endif %}</p></div>
+    <div class="row__body">
+      <p>{% if zh %}电影 → 场景 → 地点。一部电影可以有几个场景，一个地点也可以出现在几部电影里；把三类记录分开，既能通过电影找到地点，也能避免同一地点在行程里重复出现。{% else %}Film → scene → place. A film can have several scenes and a place can appear in several films; keeping the three records separate lets you find a place through a movie without adding it twice to an itinerary.{% endif %}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="row__rail"><p>{% if zh %}路线模型{% else %}Route model{% endif %}</p></div>
+    <div class="row__body">
+      <p>{% if zh %}每一站是唯一的地点 ID，站间用 Haversine 距离；Web 版用动态规划在最多 8 站内求最短开放路径，并固定首站。优化的是直线距离，不是步行时间或可通行路径。{% else %}Each stop is a unique place ID and distances are Haversine. On the Web, dynamic programming finds the shortest open path through up to eight stops while keeping the chosen first stop. It optimises straight-line distance, not walking time or walkable paths.{% endif %}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="row__rail"><p>{% if zh %}静态设计{% else %}Static by design{% endif %}</p></div>
+    <div class="row__body">
+      <p>{% if zh %}导出脚本只把电影、地点、场景三张表转成 JSON，不发布任何用户打卡或行程数据；个人行程与笔记只留在浏览器本地存储里，支持 JSON 导入导出。{% else %}The exporter publishes only the film, place and scene tables as JSON — no user check-ins or routes. Itineraries and personal notes stay in browser storage and support JSON import/export.{% endif %}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="row__rail"><p>{% if zh %}已知局限{% else %}Known limits{% endif %}</p></div>
+    <div class="row__body">
+      <p>{% if zh %}电影元数据与取景证据仍需逐条核验；未定位和重复的地点记录仍然存在。没有做用户研究或旅游影响评估。{% else %}Film metadata and location evidence still need record-by-record verification; unmapped and duplicate place records remain. No user study or tourism-impact evaluation is claimed.{% endif %}</p>
+    </div>
+  </div>
+  <ul class="link-list">
+    <li><a href="https://fwrog.github.io/HKFilmMap/" rel="noopener">{% if zh %}打开 Web 地图{% else %}Open the Web atlas{% endif %} ↗</a></li>
+    <li><a href="https://fwrog.github.io/HKFilmMap/project.html" rel="noopener">{% if zh %}项目说明{% else %}Project story{% endif %} ↗</a></li>
+    <li><a href="https://fwrog.github.io/HKFilmMap/report/HKFilmMap_Project_Report_Public.pdf" rel="noopener">{% if zh %}课程报告（PDF）{% else %}Course report (PDF){% endif %} ↗</a></li>
+    <li><a href="https://github.com/Fwrog/HKFilmMap" rel="noopener">{% if zh %}源代码{% else %}Source code{% endif %} ↗</a></li>
+    <li><a href="https://github.com/Fwrog/HKFilmMap/blob/master/docs/media/demo.mp4" rel="noopener">{% if zh %}观看演示{% else %}Watch demo{% endif %} ↗</a></li>
+  </ul>
+</section>

@@ -1,17 +1,37 @@
-{% assign t = site.data.portfolio[include.lang] %}
-<div class="academic-layout">
+{% assign lang = include.lang %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign t = site.data.portfolio[lang] %}
+{% assign data = site.data.site %}
+{% assign home = data.home[lang] %}
+{% assign profile = data.profile %}
+{% assign title_key = 'title_' | append: lang %}
+{% assign excerpt_key = 'excerpt_' | append: lang %}
+{% assign date_key = 'date_display_' | append: lang %}
+{% assign href_key = 'href_' | append: lang %}
+{% assign label_key = 'label_' | append: lang %}
+{% assign url_key = 'url_' | append: lang %}
+{% assign kicker_key = 'kicker_' | append: lang %}
+{% assign dek_key = 'dek_' | append: lang %}
+<div class="academic-layout" id="top">
 <aside class="profile-column" id="journey">
-<img class="profile-portrait" src="{{ "/images/personal/yikai-wu-web.webp" | relative_url }}" width="444" height="646" fetchpriority="high" decoding="async" alt="Yikai Wu / 吴艺楷">
+<img class="profile-portrait" src="{{ profile.portrait | relative_url }}" width="{{ profile.portrait_w }}" height="{{ profile.portrait_h }}" fetchpriority="high" decoding="async" alt="Yikai Wu / 吴艺楷">
 <h1 id="research-title">Yikai Wu <span>吴艺楷</span></h1>
 <p class="profile-role">{{ t.profile_role }}</p>
 <p><a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a></p>
-<p class="profile-links"><a href="mailto:yi-kai.wu@connect.polyu.hk">Email</a> · <a href="https://github.com/Fwrog">GitHub</a> · <a href="https://orcid.org/0009-0004-2501-7877">ORCID</a> · <a href="https://www.researchgate.net/profile/Yikai-Wu-3">ResearchGate</a> · <a href="{{ '/files/Yikai_Wu_CV.pdf' | relative_url }}">CV</a> · <button class="text-button" type="button" id="wechat-open">WeChat</button></p>
+<p class="profile-links"><a href="mailto:{{ profile.email }}">Email</a> · <a href="{{ profile.github }}">GitHub</a> · <a href="{{ profile.orcid }}">ORCID</a> · <a href="{{ profile.researchgate }}">ResearchGate</a> · <a href="{{ profile.cv | relative_url }}">CV</a> · <button class="text-button" type="button" id="wechat-open">WeChat</button></p>
 <dialog id="wechat-dialog"><button type="button" class="dialog-close">{{ t.close }} ×</button><img data-src="{{ "/images/personal/wechat.jpg" | relative_url }}" width="888" height="1131" loading="lazy" decoding="async" alt="WeChat QR code"><p>{{ t.wechat_note }}</p></dialog>
-<figure class="journey-map-card"><div id="journey-map-{{ include.lang }}" class="leaflet-journey-map" data-map-lang="{{ include.lang }}" aria-label="{{ t.journey }}"><p class="map-fallback">{{ t.map_fallback }}</p></div><figcaption>{{ t.map_hint }}</figcaption><button type="button" class="map-reset" hidden>{% if include.lang == 'zh' %}完整轨迹{% else %}Full route{% endif %}</button></figure>
+<figure class="journey-map-card" id="academic-journey"><div id="journey-map-{{ include.lang }}" class="leaflet-journey-map" data-map-lang="{{ include.lang }}" aria-label="{{ t.journey }}"><p class="map-fallback">{{ t.map_fallback }}</p></div><figcaption>{{ t.map_hint }} · <a href="{{ base }}/atlas/">{{ home.atlas_title }} →</a></figcaption><button type="button" class="map-reset" hidden>{% if include.lang == 'zh' %}完整轨迹{% else %}Full route{% endif %}</button></figure>
 <div class="journey-chapters">{% for place in t.places %}<div class="journey-chapter" id="chapter-{{ place.id }}"><button class="place-select" type="button" data-place="{{ place.id }}" aria-controls="journey-map-{{ include.lang }}"><strong>{{ place.name }}</strong><span>{{ place.period }}</span></button>{% if place.id == "hefei" %}<details class="school-details"><summary>{{ t.schools_label }}</summary><ul>{% for school in t.schools %}<li>{{ school }}</li>{% endfor %}</ul></details>{% endif %}</div>{% endfor %}</div>
 </aside>
 <div class="academic-content">
-<section class="portfolio-section about-section" id="research"><span id="about" class="anchor"></span><h2>{{ t.about_title }}</h2><p>{{ t.about_text }}</p><p>{{ t.about_work }}</p><ul class="interest-list">{% for interest in t.interests %}<li><strong>{{ interest.title }}</strong> — {{ interest.text }}</li>{% endfor %}</ul><p>{{ t.about_personal }}</p></section>
+<section class="portfolio-section about-section" id="about">
+  <header class="portfolio-heading"><h2>{{ t.about_title }}</h2><a href="{{ base }}/about/">{{ home.updates_more }} →</a></header>
+  <p>{{ t.about_text }}</p>
+  <p>{{ t.about_work }}</p>
+  <ul class="interest-list">{% for interest in t.interests %}<li><strong>{{ interest.title }}</strong> — {{ interest.text }}</li>{% endfor %}</ul>
+  <p>{{ t.about_personal }}</p>
+</section>
 <section class="portfolio-section news-section" id="news" aria-labelledby="news-title">
   <header class="section-heading"><h2 id="news-title">{{ t.news_title }}</h2></header>
   <div class="news-list"><article id="hit-workshop"><p class="news-date">2026 · HIT</p><div><p>{{ t.workshop_text }}</p><details><summary>{{ t.news_photo }}</summary><figure><img src="{{ '/images/journey/hit-workshop-2026-web.webp' | relative_url }}" width="960" height="640" loading="lazy" decoding="async" alt="{{ t.workshop_caption }}"><figcaption>{{ t.workshop_caption }}</figcaption></figure></details></div></article>
@@ -21,33 +41,92 @@
 <section class="portfolio-section" id="education"><h2>{{ t.education_title }}</h2><div class="education-row"><span>2025–2027</span><div><strong><a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a></strong><p>{{ t.poly }}</p></div></div><div class="education-row"><span>2021–2025</span><div><strong><a href="https://www.swjtu.edu.cn/">Southwest Jiaotong University</a></strong><p>{{ t.swjtu }}</p></div></div></section>
 <section class="portfolio-section publications-section" id="publications" aria-labelledby="publications-title">
   <header class="section-heading"><h2 id="publications-title">{{ t.publications }}</h2></header>
-  <div class="publication-groups"><div class="status-column"><h3>{{ t.published }} · 01</h3><ol class="publication-list">
-    <li>W. Fan, J. Xiao, <strong>Y. Wu</strong>, et al. “A Review of Optimization Methods for Low-Altitude Aircraft Operations.” <em>Journal of Transportation Engineering and Information</em>, 23(3), 37–59, 2025. <a href="https://doi.org/10.19961/j.cnki.1672-4747.2025.06.044">DOI ↗</a></li>
-  </ol></div></div>
-<details class="manuscripts"><summary>{{ t.preparation }} · 3</summary><ul class="publication-list"><li>Target-level Multi-view RGB-D Quantification of Concrete Cracks and Spalling.</li><li>From Photographic Diagnosis to Disease Trajectories: An Integrated Artificial Intelligence Framework for Oral Potentially Malignant Disorders.</li><li>Machine Learning in Alzheimer’s Disease: A Comprehensive Review of Methods, Data Modalities, and Future Directions.</li></ul></details>
+  <ol class="publication-list">
+    {% for pub in data.publications.published %}
+    <li>{{ pub.authors }} “{{ pub.title }}.” <em>{{ pub.venue }}</em>. <a href="{{ pub.doi }}">DOI ↗</a></li>
+    {% endfor %}
+  </ol>
+  <details class="manuscripts">
+    <summary>{{ t.preparation }} · {{ data.publications.preparation | size }}</summary>
+    <ul class="publication-list">{% for paper in data.publications.preparation %}<li>{{ paper.title }}.</li>{% endfor %}</ul>
+  </details>
 </section>
 
 <section class="portfolio-section application-research" id="selected-work" aria-labelledby="selected-work-title">
-  <header class="section-heading"><h2 id="selected-work-title">{{ t.research_title }}</h2></header>
-  {% for project in t.research %}
+  <header class="portfolio-heading anchor" id="research">
+    <h2 id="selected-work-title">{{ home.research_title }}</h2>
+    <a href="{{ base }}/research/">{{ home.research_more }} →</a>
+  </header>
+  {% for project in data.research %}
+  {% assign brief = t.research | where: 'id', project.id | first %}
+  {% assign note = data.notes | where: 'related', project.id | first %}
   <article class="research-case" id="project-{{ project.id }}">
-    <div class="research-copy"><p class="project-domain">{{ project.meta }}</p><h3>{{ project.title }}</h3><p class="case-subtitle">{{ project.subtitle }}</p><ul class="project-brief"><li>{{ project.q }}</li><li>{{ project.method }}</li><li>{{ project.result }}</li></ul></div>
+    <div class="research-copy">
+      <p class="project-domain">{{ brief.meta }}</p>
+      <h3>{{ project[title_key] }}</h3>
+      <p class="case-subtitle">{{ brief.subtitle }}</p>
+      <ul class="project-brief"><li>{{ brief.q }}</li><li>{{ brief.method }}</li><li>{{ brief.result }}</li></ul>
+      <p class="project-links">
+        <a href="{{ base }}/research/{{ project.slug }}/">{% if zh %}方法与演示{% else %}Methods &amp; demo{% endif %} →</a>
+        {% if note %}<a href="{{ base }}/notes/{{ note.slug }}/">{% if zh %}笔记：{% else %}Note: {% endif %}{{ note[title_key] }}</a>{% endif %}
+      </p>
+    </div>
   </article>
   {% endfor %}
-<div class="research-archive">{% for project in t.other %}<article id="project-{{ project.id }}"><p class="project-domain">{{ project.meta }}</p><h3>{{ project.title }}</h3><ul class="project-brief"><li>{{ project.q }}</li><li>{{ project.method }}</li><li>{{ project.result }}</li></ul></article>{% endfor %}</div>
+</section>
+
+<section class="portfolio-section research-notes" id="notes" aria-labelledby="notes-title">
+  <header class="portfolio-heading">
+    <h2 id="notes-title">{{ home.notes_title }}</h2>
+    {% if data.notes.size > 0 %}<a href="{{ base }}/notes/">{{ home.notes_more }} →</a>{% endif %}
+  </header>
+  {% for note in data.notes limit: 4 %}
+  <article class="education-row note-row">
+    <time datetime="{{ note.date }}">{{ note[date_key] }}</time>
+    <div>
+      <h3><a href="{{ base }}/notes/{{ note.slug }}/">{{ note[title_key] }}</a></h3>
+      <p>{{ note[excerpt_key] }}</p>
+    </div>
+  </article>
+  {% endfor %}
 </section>
 
 <section class="portfolio-section selected-work" id="builds" aria-labelledby="builds-title">
-  <header class="section-heading"><h2 id="builds-title">{{ t.build_title }}</h2></header>
-  <article class="project-proof" id="project-film">
-    <div class="project-story"><p class="project-domain">{{ t.film_meta }}</p><h3>{{ t.film_title }}</h3><ul class="project-brief"><li>{{ t.film_q }}</li><li>{{ t.film_method }}</li><li>{{ t.film_result }}</li></ul><p class="project-links"><a href="https://fwrog.github.io/HKFilmMap/{% if include.lang == 'zh' %}?lang=zh{% endif %}">{{ t.film_web }} ↗</a><a href="https://github.com/Fwrog/HKFilmMap">{{ t.repo }} ↗</a><a href="https://fwrog.github.io/HKFilmMap/report/HKFilmMap_Project_Report_Public.pdf">{{ t.film_report }} ↗</a><a href="https://github.com/Fwrog/HKFilmMap/blob/master/docs/media/demo.mp4">{{ t.demo }} ↗</a><a href="https://fwrog.github.io/HKFilmMap/project.html{% if include.lang == 'zh' %}?lang=zh{% endif %}">{{ t.documentation }} ↗</a></p></div>
+  <header class="portfolio-heading anchor" id="projects">
+    <h2 id="builds-title">{{ t.build_title }}</h2>
+    <a href="{{ base }}/projects/">{{ home.projects_more }} →</a>
+  </header>
+  {% for project in data.projects %}
+  {% assign note = data.notes | where: 'related', project.id | first %}
+  <article class="project-proof" id="project-{% if project.id == 'hkfilmmap' %}film{% else %}gee{% endif %}">
+    <div class="project-story">
+      <p class="project-domain">{{ project[kicker_key] }}</p>
+      <h3><a href="{{ project[href_key] | relative_url }}">{{ project[title_key] }}</a></h3>
+      <p>{{ project[dek_key] }}</p>
+      <p class="project-links">
+        {% for link in project.links %}<a href="{{ link[url_key] | default: link.url }}">{{ link[label_key] }} ↗</a>{% endfor %}
+      </p>
+      {% if note %}<p class="project-links"><a href="{{ base }}/notes/{{ note.slug }}/">{% if zh %}笔记：{% else %}Note: {% endif %}{{ note[title_key] }}</a></p>{% endif %}
+    </div>
   </article>
-  <article class="project-proof project-proof--reverse" id="project-gee">
-    <div class="project-story"><p class="project-domain">{{ t.skill_meta }}</p><h3>{{ t.skill_title }}</h3><ul class="project-brief"><li>{{ t.skill_q }}</li><li>{{ t.skill_method }}</li><li>{{ t.skill_result }}</li></ul><p class="project-links"><a href="https://github.com/Fwrog/gee-agent-skill">{{ t.repo }} ↗</a><a href="https://github.com/Fwrog/gee-agent-skill/blob/main/docs/validation/hk_ndvi_product_intercomparison_v03.md">{{ t.report }} ↗</a></p></div>
-  </article>
+  {% endfor %}
 </section>
 
-<section class="portfolio-section service-section" id="service"><h2>{{ t.service_title }}</h2><h3>{{ t.service_org }}</h3><p class="service-role">{{ t.service_role }}</p><p>{{ t.service_text }}</p><div class="service-photos"><figure><a href="{{ '/images/personal/surveying-team.jpg' | relative_url }}"><img src="{{ '/images/personal/surveying-team-web.webp' | relative_url }}" loading="lazy" decoding="async" width="640" height="427" alt="{{ t.team_caption }}"></a><figcaption>{{ t.team_caption }}</figcaption></figure><figure><a href="{{ '/images/personal/surveying-association.jpg' | relative_url }}"><img src="{{ '/images/personal/surveying-association-web.webp' | relative_url }}" loading="lazy" decoding="async" width="640" height="360" alt="{{ t.group_caption }}"></a><figcaption>{{ t.group_caption }}</figcaption></figure></div>
+<section class="portfolio-section research-archive" aria-labelledby="other-research">
+  <h2 id="other-research">{% if zh %}其他研究{% else %}Other research{% endif %}</h2>
+  {% assign summary_key = 'summary_' | append: lang %}
+  {% for project in data.other %}
+  {% assign brief = t.other | where: 'id', project.id | first %}
+  <article id="project-{{ project.id }}">
+    <p class="project-domain">{{ brief.meta }}</p>
+    <h3>{{ project[title_key] }}</h3>
+    <p>{{ project[summary_key] }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="portfolio-section service-section" id="service"><header class="portfolio-heading anchor" id="beyond"><h2>{{ t.service_title }}</h2><a href="{{ base }}/beyond/">{{ home.beyond_title }} →</a></header>
+<h3>{{ t.service_org }}</h3><p class="service-role">{{ t.service_role }}</p><p>{{ t.service_text }}</p><div class="service-photos"><figure><a href="{{ '/images/personal/surveying-team.jpg' | relative_url }}"><img src="{{ '/images/personal/surveying-team-web.webp' | relative_url }}" loading="lazy" decoding="async" width="640" height="427" alt="{{ t.team_caption }}"></a><figcaption>{{ t.team_caption }}</figcaption></figure><figure><a href="{{ '/images/personal/surveying-association.jpg' | relative_url }}"><img src="{{ '/images/personal/surveying-association-web.webp' | relative_url }}" loading="lazy" decoding="async" width="640" height="360" alt="{{ t.group_caption }}"></a><figcaption>{{ t.group_caption }}</figcaption></figure></div>
 <div class="campus-memory"><h3>{{ t.debate_title }}</h3><figure><a href="{{ '/images/personal/debate-christmas.png' | relative_url }}"><img src="{{ '/images/personal/debate-christmas-web.webp' | relative_url }}" width="640" height="426" loading="lazy" decoding="async" alt="{{ t.debate_caption }}"></a><figcaption>{{ t.debate_caption }}</figcaption></figure></div>
 </section>
 <section class="portfolio-section" id="awards"><h2>{{ t.awards_title }}</h2><p>{{ t.awards }}</p></section></div></div>

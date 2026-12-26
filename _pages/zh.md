@@ -1,11 +1,12 @@
 ---
 permalink: /zh/
-title: ""
-excerpt: "Yikai Wu — Remote sensing, computer vision and urban applications"
+title: "首页"
+seo_title: "研究、地图与作品"
+description: "吴艺楷（Yikai Wu）——香港理工大学城市信息学与智慧城市硕士在读。多视角 RGB-D 量测、街景分析，以及地图与工具。"
 lang: zh-CN
-nav_key: main_zh
+nav: home
+layout: default
 body_class: portfolio-page
-author_profile: false
+alt_url: /
 ---
-
 {% include application-portfolio.html lang="zh" %}

@@ -1,0 +1,43 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign b = site.data.site.beyond[lang] %}
+<div class="wrap page-head">
+  <div>
+    <p class="kicker"><a href="{{ base | append: '/' | relative_url }}">{% if zh %}首页{% else %}Home{% endif %}</a> · {% if zh %}研究之外{% else %}Beyond research{% endif %}</p>
+    <h1 class="page-head__title">{{ b.title }}</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{{ b.dek }}</p>
+  </div>
+</div>
+
+<section class="wrap" aria-label="{% if zh %}生活记录{% else %}Life records{% endif %}">
+  {% for sec in b.sections %}
+  <div class="gallery" id="{{ sec.id }}">
+    <div class="gallery__head">
+      <h2>{{ sec.title }}</h2>
+      <p>{{ sec.intro }}</p>
+    </div>
+    {% if sec.photos.size > 0 %}
+      {% for photo in sec.photos %}
+      <figure class="shot{% if photo.wide %} shot--wide{% else %} shot--half{% endif %}">
+        <img src="{{ photo.src | relative_url }}" width="{{ photo.w }}" height="{{ photo.h }}" loading="lazy" decoding="async" alt="{% if zh %}{{ photo.alt_zh }}{% else %}{{ photo.alt_en }}{% endif %}">
+        <h3>{% if zh %}{{ photo.title_zh }}{% else %}{{ photo.title_en }}{% endif %}</h3>
+        <p>{% if zh %}{{ photo.text_zh }}{% else %}{{ photo.text_en }}{% endif %}</p>
+      </figure>
+      {% endfor %}
+    {% else %}
+      <div class="placeholder-slot">
+        <strong>{% if zh %}合肥的校园时光{% else %}School years in Hefei{% endif %}</strong>
+        <ul>
+          <li>{% if zh %}西园新村小学南区{% else %}Xiyuan Xincun Primary School, South Campus{% endif %}</li>
+          <li>{% if zh %}合肥市第五十中学天鹅湖校区{% else %}Hefei No. 50 Middle School, Swan Lake Campus{% endif %}</li>
+          <li>{% if zh %}长丰岗集衡安学校{% else %}Heng’an School, Gangji, Changfeng{% endif %}</li>
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+</section>

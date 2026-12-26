@@ -1,0 +1,22 @@
+{% assign is_zh = false %}{% if page.lang == 'zh-CN' %}{% assign is_zh = true %}{% endif %}
+{% assign seo_title = page.title | default: site.title %}
+{% if page.seo_title %}{% assign seo_title = page.seo_title %}{% endif %}
+{% assign brand = "Yikai Wu" %}{% if is_zh %}{% assign brand = "吴艺楷 Yikai Wu" %}{% endif %}
+{% assign seo_desc = page.description | default: site.description %}
+{% if is_zh %}{% assign seo_desc = page.description | default: site.description_zh %}{% endif %}
+<title>{{ seo_title }} · {{ brand }}</title>
+<meta name="description" content="{{ seo_desc | strip_html | strip_newlines | escape_once }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yikai Wu">
+<meta property="og:title" content="{{ seo_title }} · {{ brand }}">
+<meta property="og:description" content="{{ seo_desc | strip_html | strip_newlines | escape_once }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:locale" content="{% if is_zh %}zh_CN{% else %}en_US{% endif %}">
+<meta name="twitter:card" content="summary">
+{% if is_zh %}<link rel="alternate" hreflang="zh-CN" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.alt_url | default: '/' }}">{% else %}<link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ site.url }}{{ page.alt_url | default: '/zh/' }}">{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Yikai Wu","alternateName":"吴艺楷","url":"{{ site.url }}/","email":"mailto:yi-kai.wu@connect.polyu.hk","jobTitle":"M.Sc. student, Urban Informatics and Smart Cities","affiliation":{"@type":"CollegeOrUniversity","name":"The Hong Kong Polytechnic University"},"sameAs":["https://github.com/Fwrog","https://orcid.org/0009-0004-2501-7877","https://www.researchgate.net/profile/Yikai-Wu-3"]}
+</script>

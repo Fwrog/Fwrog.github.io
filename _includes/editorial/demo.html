@@ -1,0 +1,91 @@
+{% assign zh = false %}{% if include.lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% if include.id == 'rgbd' %}
+<div class="demo demo--rgbd" data-demo="rgbd" data-lang="{{ include.lang }}">
+  <div class="demo__stage">
+    <svg class="demo__svg" viewBox="0 0 620 260" role="img" aria-label="{% if zh %}示意图：一个视角与裂缝目标的几何关系{% else %}Schematic: geometry of one viewpoint and the crack target{% endif %}">
+      <rect x="0" y="0" width="620" height="260" fill="#fbfdfb"/>
+      <line x1="60" y1="30" x2="60" y2="230" stroke="#b8c9bf"/>
+      <line x1="60" y1="230" x2="600" y2="230" stroke="#b8c9bf"/>
+      <line x1="60" y1="130" x2="420" y2="130" stroke="#1d2d26" stroke-width="3" stroke-linecap="round" id="rgbd-target"/>
+      <text x="70" y="118" class="demo-label">{% if zh %}目标裂缝（真实长度 1,000 mm）{% else %}Target crack (true length 1,000 mm){% endif %}</text>
+      <g id="rgbd-camera">
+        <circle cx="520" cy="130" r="6" fill="#1a4336"/>
+        <line x1="520" y1="130" x2="420" y2="130" stroke="#a73920" stroke-dasharray="3 3"/>
+        <line x1="520" y1="130" x2="60" y2="130" stroke="#a73920" stroke-opacity="0.25"/>
+      </g>
+      <text x="530" y="122" class="demo-label">{% if zh %}相机{% else %}camera{% endif %}</text>
+      <path id="rgbd-arc" d="M470 130 A 50 50 0 0 0 465 104" fill="none" stroke="#1a4336"/>
+      <text x="472" y="112" class="demo-mono" id="rgbd-angle-label">0°</text>
+    </svg>
+  </div>
+  <div class="demo__controls">
+    <label class="demo__label" for="rgbd-angle">{% if zh %}当前视角与正对方向的夹角{% else %}Angle of this view from straight-on{% endif %}</label>
+    <input class="demo__range" id="rgbd-angle" type="range" min="5" max="70" step="5" value="55">
+    <div class="demo__row">
+      <button type="button" class="demo__btn" data-rgbd-add>{% if zh %}把这个视角加入融合{% else %}Add this view to the fusion{% endif %}</button>
+      <button type="button" class="demo__btn demo__btn--quiet" data-rgbd-reset>{% if zh %}重新开始{% else %}Reset{% endif %}</button>
+    </div>
+    <dl class="demo__out">
+      <div><dt>{% if zh %}当前视角估计{% else %}This view alone{% endif %}</dt><dd><span data-rgbd-single>—</span> mm</dd></div>
+      <div><dt>{% if zh %}已融合视角{% else %}Views fused{% endif %}</dt><dd><span data-rgbd-count>0</span></dd></div>
+      <div><dt>{% if zh %}融合后估计{% else %}Fused estimate{% endif %}</dt><dd><strong data-rgbd-fused>—</strong> mm</dd></div>
+    </dl>
+    <p class="demo__status" aria-live="polite" data-rgbd-status></p>
+  </div>
+</div>
+{% elsif include.id == 'railway' %}
+<div class="demo demo--railway" data-demo="railway" data-lang="{{ include.lang }}">
+  <div class="demo__stage">
+    <svg class="demo__svg" viewBox="0 0 620 300" role="img" aria-label="{% if zh %}示意图：隧道拱顶上的五个小导管检测框{% else %}Schematic: five conduit detections along a tunnel arch{% endif %}">
+      <rect x="0" y="0" width="620" height="300" fill="#fbfdfb"/>
+      <path d="M60 280 L60 170 A 250 130 0 0 1 560 170 L560 280" fill="#edf5f0" stroke="#b8c9bf"/>
+      <path d="M100 280 L100 180 A 210 100 0 0 1 520 180 L520 280" fill="#fbfdfb" stroke="#b8c9bf"/>
+      <g id="railway-boxes">
+        <g class="demo-box" data-i="0" tabindex="0" role="button" aria-label="{% if zh %}导管 1{% else %}Conduit 1{% endif %}"><rect x="160" y="128" width="40" height="38"/><circle cx="180" cy="140" r="4"/><text x="180" y="122">1</text></g>
+        <g class="demo-box" data-i="1" tabindex="0" role="button" aria-label="{% if zh %}导管 2{% else %}Conduit 2{% endif %}"><rect x="250" y="92" width="40" height="38"/><circle cx="270" cy="104" r="4"/><text x="270" y="86">2</text></g>
+        <g class="demo-box" data-i="2" tabindex="0" role="button" aria-label="{% if zh %}导管 3{% else %}Conduit 3{% endif %}"><rect x="340" y="78" width="40" height="38"/><circle cx="360" cy="90" r="4"/><text x="360" y="72">3</text></g>
+        <g class="demo-box" data-i="3" tabindex="0" role="button" aria-label="{% if zh %}导管 4{% else %}Conduit 4{% endif %}"><rect x="430" y="92" width="40" height="38"/><circle cx="450" cy="104" r="4"/><text x="450" y="86">4</text></g>
+        <g class="demo-box" data-i="4" tabindex="0" role="button" aria-label="{% if zh %}导管 5{% else %}Conduit 5{% endif %}"><rect x="510" y="128" width="40" height="38"/><circle cx="530" cy="140" r="4"/><text x="530" y="122">5</text></g>
+      </g>
+      <g id="railway-marker" hidden><circle r="6" fill="#a73920" stroke="#fbfdfb" stroke-width="2"/><line class="railway-drop" y1="0" y2="0" stroke="#a73920" stroke-dasharray="2 3"/></g>
+      <text x="60" y="296" class="demo-label">{% if zh %}点选一个检测框，看它如何从二维框变成三维点{% else %}Pick a detection box to turn it into a 3D point{% endif %}</text>
+    </svg>
+  </div>
+  <div class="demo__controls">
+    <dl class="demo__out">
+      <div><dt>{% if zh %}选中{% else %}Selected{% endif %}</dt><dd data-railway-sel>—</dd></div>
+      <div><dt>{% if zh %}像素位置 (u, v){% else %}Pixel (u, v){% endif %}</dt><dd><span data-railway-uv>—</span></dd></div>
+      <div><dt>{% if zh %}视差 d（示意）{% else %}Disparity d (illustrative){% endif %}</dt><dd><span data-railway-d>—</span> px</dd></div>
+      <div><dt>{% if zh %}深度 Z = f·b / d{% else %}Depth Z = f·b / d{% endif %}</dt><dd><span data-railway-z>—</span> m</dd></div>
+      <div><dt>{% if zh %}横向位置 X{% else %}Lateral X{% endif %}</dt><dd><span data-railway-x>—</span> m</dd></div>
+      <div><dt>{% if zh %}与相邻导管的间距{% else %}Spacing to neighbour{% endif %}</dt><dd><span data-railway-gap>—</span> m</dd></div>
+    </dl>
+    <p class="demo__status" aria-live="polite" data-railway-status>{% if zh %}f = 800 px，基线 b = 0.12 m，主点 u₀ = 360 px。数值为示意。{% else %}f = 800 px, baseline b = 0.12 m, principal point u₀ = 360 px. Values are illustrative.{% endif %}</p>
+  </div>
+</div>
+{% elsif include.id == 'urban' %}
+<div class="demo demo--urban" data-demo="urban" data-lang="{{ include.lang }}">
+  <div class="demo__stage">
+    <svg class="demo__svg" viewBox="0 0 620 260" role="img" aria-label="{% if zh %}示意图：相同均值、不同离散程度的 bootstrap 分布{% else %}Schematic: bootstrap distributions with the same mean and different spread{% endif %}">
+      <rect x="0" y="0" width="620" height="260" fill="#fbfdfb"/>
+      <line x1="50" y1="210" x2="590" y2="210" stroke="#b8c9bf"/>
+      <line x1="320" y1="30" x2="320" y2="210" stroke="#1a4336" stroke-dasharray="4 4"/>
+      <text x="328" y="42" class="demo-label">{% if zh %}均值 6.4 / 10{% else %}mean 6.4 / 10{% endif %}</text>
+      <g id="urban-bars" fill="#c8e7d3" stroke="#1a4336" stroke-width="0.8"></g>
+      <text x="50" y="236" class="demo-label">{% if zh %}较低{% else %}less liked{% endif %}</text>
+      <text x="590" y="236" class="demo-label" text-anchor="end">{% if zh %}较高{% else %}more liked{% endif %}</text>
+    </svg>
+  </div>
+  <div class="demo__controls">
+    <label class="demo__label" for="urban-spread">{% if zh %}评价者之间的分歧程度（分布的标准差）{% else %}How much evaluators disagree (standard deviation){% endif %}</label>
+    <input class="demo__range" id="urban-spread" type="range" min="0.2" max="1.8" step="0.1" value="0.9">
+    <dl class="demo__out">
+      <div><dt>{% if zh %}均值{% else %}Mean{% endif %}</dt><dd>6.4</dd></div>
+      <div><dt>{% if zh %}离散程度 σ{% else %}Spread σ{% endif %}</dt><dd><span data-urban-sd>0.9</span></dd></div>
+      <div><dt>{% if zh %}80% 的人落在{% else %}80% of ratings fall in{% endif %}</dt><dd><span data-urban-range>—</span></dd></div>
+      <div><dt>{% if zh %}意见方向{% else %}Reading{% endif %}</dt><dd><strong data-urban-read>—</strong></dd></div>
+    </dl>
+    <p class="demo__status" aria-live="polite" data-urban-status></p>
+  </div>
+</div>
+{% endif %}

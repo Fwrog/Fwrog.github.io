@@ -1,0 +1,10 @@
+---
+# Editorial atlas stylesheet: independent of the legacy Minimal Mistakes layer.
+---
+
+@import "editorial/tokens";
+@import "editorial/base";
+@import "editorial/chrome";
+@import "editorial/components";
+@import "editorial/home";
+@import "editorial/page";

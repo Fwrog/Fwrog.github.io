@@ -1,0 +1,50 @@
+{% comment %}
+  Personal Atlas plate — a self-contained inline SVG drawn from Natural Earth geometry
+  (_data/geo.json). No tile server, no admin boundaries. The route connects life stages
+  schematically (great-circle style arcs, not physical travel paths).
+  Parameters: view = "east" | "pearl", lang = "en" | "zh", uid = unique id suffix, interactive = true/false
+{% endcomment %}
+{% assign g = site.data.geo[include.view] %}
+{% assign zh = false %}{% if include.lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign uid = include.uid | default: include.view %}
+<svg class="plate__svg" viewBox="0 0 {{ g.w }} {{ g.h }}" role="img" aria-labelledby="atlas-title-{{ uid }} atlas-desc-{{ uid }}" preserveAspectRatio="xMidYMid meet" data-atlas-svg="{{ include.view }}">
+  <title id="atlas-title-{{ uid }}">{% if zh %}个人地图：合肥、成都与香港{% else %}Personal atlas: Hefei, Chengdu and Hong Kong{% endif %}</title>
+  <desc id="atlas-desc-{{ uid }}">{% if zh %}一张示意地图：用路线连接成长与求学的三个地点——合肥（2003–2021）、成都（2021–2025）、香港（2025–2027），并以虚线标出 2026 年哈尔滨工业大学研习营。底图为 Natural Earth 公共领域数据。{% else %}A schematic map linking three places of growing up and study — Hefei (2003–2021), Chengdu (2021–2025) and Hong Kong (2025–2027) — with a dashed spur to the 2026 Harbin workshop. Basemap: Natural Earth, public domain.{% endif %}</desc>
+  <rect class="map-water" x="0" y="0" width="{{ g.w }}" height="{{ g.h }}"/>
+  <g class="map-land-layer">
+    {% for poly in g.land %}<path class="map-land" fill-rule="evenodd" d="{% for ring in poly %}{{ ring }}{% endfor %}"/>{% endfor %}
+  </g>
+  {% if g.lakes.size > 0 %}<g class="map-lake-layer">{% for lake in g.lakes %}<path class="map-lake" fill-rule="evenodd" d="{% for ring in lake %}{{ ring }}{% endfor %}"/>{% endfor %}</g>{% endif %}
+  {% if g.rivers.size > 0 %}<g class="map-river-layer" aria-hidden="true">{% for r in g.rivers %}<path class="map-river" d="{{ r }}"/>{% endfor %}</g>{% endif %}
+  <g class="map-grat-layer" aria-hidden="true">{% for line in g.grat %}<path class="map-grat" d="{{ line.d }}"/><text class="map-grat-label" x="{{ line.lx }}" y="{{ line.ly }}">{{ line.label }}</text>{% endfor %}</g>
+  <g class="map-route-layer" aria-hidden="true">
+    {% for arc in g.arcs %}<path class="map-route" d="{{ arc.d }}"/><text class="map-leg-label" x="{{ arc.lx }}" y="{{ arc.ly }}" text-anchor="middle">{{ arc.label }}</text>{% endfor %}
+    {% for spur in g.spurs %}<path class="map-spur" d="{{ spur.d }}"/><text class="map-spur-label" x="{{ spur.lx }}" y="{{ spur.ly }}" text-anchor="middle">{{ spur.label }}</text>{% endfor %}
+  </g>
+  <g class="map-scale" aria-hidden="true"><line x1="{{ g.scale.x1 }}" y1="{{ g.scale.y }}" x2="{{ g.scale.x2 }}" y2="{{ g.scale.y }}"/><line x1="{{ g.scale.x1 }}" y1="{{ g.scale.y }}" x2="{{ g.scale.x1 }}" y2="{{ g.scale.y | minus: 4 }}"/><line x1="{{ g.scale.x2 }}" y1="{{ g.scale.y }}" x2="{{ g.scale.x2 }}" y2="{{ g.scale.y | minus: 4 }}"/><text x="{{ g.scale.x1 }}" y="{{ g.scale.y | minus: 7 }}">{{ g.scale.label }}</text></g>
+  {% if include.view == 'east' %}
+    {% assign s = g.stops %}
+    {% assign zh_h = zh %}
+    <g class="map-stops">
+      <g class="map-stop map-stop--past" data-stop="hefei" tabindex="0" role="button" aria-label="{% if zh %}合肥，2003–2021，成长与求学{% else %}Hefei, 2003–2021, growing up and school{% endif %}">
+        <circle cx="{{ s.hefei.x }}" cy="{{ s.hefei.y }}" r="4.5"/><text class="map-stop-label" x="{{ s.hefei.x | plus: 9 }}" y="{{ s.hefei.y | plus: 3.5 }}">{% if zh %}合肥{% else %}Hefei{% endif %}</text>
+      </g>
+      <g class="map-stop map-stop--past" data-stop="chengdu" tabindex="0" role="button" aria-label="{% if zh %}成都，2021–2025，西南交通大学{% else %}Chengdu, 2021–2025, Southwest Jiaotong University{% endif %}">
+        <circle cx="{{ s.chengdu.x }}" cy="{{ s.chengdu.y }}" r="4.5"/><text class="map-stop-label" x="{{ s.chengdu.x | minus: 9 }}" y="{{ s.chengdu.y | plus: 3.5 }}" text-anchor="end">{% if zh %}成都{% else %}Chengdu{% endif %}</text>
+      </g>
+      <g class="map-stop map-stop--current" data-stop="hongkong" tabindex="0" role="button" aria-label="{% if zh %}香港，2025–2027，香港理工大学{% else %}Hong Kong, 2025–2027, PolyU{% endif %}">
+        <circle class="map-pulse" cx="{{ s.hongkong.x }}" cy="{{ s.hongkong.y }}" r="10"/><circle cx="{{ s.hongkong.x }}" cy="{{ s.hongkong.y }}" r="5"/><text class="map-stop-label" x="{{ s.hongkong.x | plus: 10 }}" y="{{ s.hongkong.y | plus: 3.5 }}">{% if zh %}香港{% else %}Hong Kong{% endif %}</text>
+      </g>
+      <g class="map-stop map-stop--spur" data-stop="harbin" tabindex="0" role="button" aria-label="{% if zh %}哈尔滨工业大学，2026，研习营{% else %}Harbin, 2026, workshop{% endif %}">
+        <circle cx="{{ s.harbin.x }}" cy="{{ s.harbin.y }}" r="3.2"/><text class="map-stop-label" x="{{ s.harbin.x | minus: 8 }}" y="{{ s.harbin.y | plus: 3.5 }}" text-anchor="end">{% if zh %}哈尔滨工业大学{% else %}Harbin{% endif %}</text>
+      </g>
+    </g>
+  {% else %}
+    {% assign s = g.stops %}
+    <g class="map-stops">
+      <g class="map-stop map-stop--current" data-stop="hongkong" tabindex="0" role="button" aria-label="{% if zh %}香港，2025–2027{% else %}Hong Kong, 2025–2027{% endif %}">
+        <circle class="map-pulse" cx="{{ s.hongkong.x }}" cy="{{ s.hongkong.y }}" r="12"/><circle cx="{{ s.hongkong.x }}" cy="{{ s.hongkong.y }}" r="5.5"/><text class="map-stop-label" x="{{ s.hongkong.x | plus: 11 }}" y="{{ s.hongkong.y | plus: 3.5 }}">{% if zh %}香港{% else %}Hong Kong{% endif %}</text>
+      </g>
+    </g>
+  {% endif %}
+</svg>
