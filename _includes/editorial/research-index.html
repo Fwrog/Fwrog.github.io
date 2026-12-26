@@ -1,0 +1,112 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign research = site.data.site.research %}
+{% assign other = site.data.site.other %}
+{% assign pubs = site.data.site.publications %}
+{% assign t = site.data.site.home[lang] %}
+
+<div class="wrap page-head">
+  <div>
+    <p class="kicker">{% if zh %}研究{% else %}Research{% endif %} · 2023 – {% if zh %}至今{% else %}present{% endif %}</p>
+    <h1 class="page-head__title">{% if zh %}从图像到量测，<br> 从街道到城市{% else %}From images to measurements,<br> from streets to cities{% endif %}</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{% if zh %}三条主线：把多视角观测变成一致的物理量测；把检测变成可定位的三维记录；把街景预测连接回空间。每个项目页都写明为什么做、怎么做、结果和局限。{% else %}Three threads: turning multi-view observations into consistent physical measurements, turning detection into locatable 3D records, and linking street-view predictions back to space. Each project page states why it exists, how it works, its results and its limitations.{% endif %}</p>
+  </div>
+  <div class="page-head__meta">
+    <p>{% if zh %}3 个代表性项目{% else %}3 flagship projects{% endif %}</p>
+    <p>{% if zh %}3 项其他工作{% else %}3 earlier projects{% endif %}</p>
+    <p>{% if zh %}1 篇已发表 · 3 篇准备中{% else %}1 published · 3 in preparation{% endif %}</p>
+    <p><a href="{{ base | append: '/about/' | relative_url }}">{% if zh %}教育与实践经历 →{% else %}Education &amp; practical experience →{% endif %}</a></p>
+  </div>
+</div>
+
+<section class="wrap" aria-labelledby="flagship-h">
+  <header class="section-head">
+    <h2 id="flagship-h">{% if zh %}代表性研究{% else %}Flagship research{% endif %}</h2>
+    <p>{% if zh %}每一项都有独立项目页。{% else %}Each has its own project page.{% endif %}</p>
+  </header>
+  {% for item in research %}
+  {% assign title_key = 'title_' | append: lang %}{% assign dek_key = 'dek_' | append: lang %}{% assign why_key = 'why_' | append: lang %}
+  {% assign period_key = 'period_' | append: lang %}{% assign rail_key = 'rail_' | append: lang %}
+  {% assign steps_key = 'steps_' | append: lang %}{% assign tags_key = 'tags_' | append: lang %}
+  {% assign metric_key = 'metric_label_' | append: lang %}
+  <article class="row entry entry--research" id="{{ item.id }}">
+    <div class="entry__when">
+      <strong class="num">{{ item[period_key] }}</strong>
+      <span>{{ item[rail_key] }}</span>
+    </div>
+    <div class="entry__body">
+      <h3><a href="{{ base }}/research/{{ item.slug }}/">{{ item[title_key] }}</a></h3>
+      <p class="entry__why">{{ item[dek_key] }}</p>
+      <p class="row__note">{{ item[why_key] }}</p>
+      <ol class="steps" aria-label="{% if zh %}方法步骤{% else %}Method steps{% endif %}">
+        {% for step in item[steps_key] %}<li><span class="steps__n num">{{ forloop.index }}</span>{{ step }}</li>{% endfor %}
+      </ol>
+      <ul class="row__facts">
+        <li><span class="k">{% if zh %}指标{% else %}Scale{% endif %}</span><span class="num">{{ item.metric }}</span> {{ item[metric_key] }}</li>
+        <li><span class="k">{% if zh %}标签{% else %}Tags{% endif %}</span>{{ item[tags_key] | join: " · " }}</li>
+      </ul>
+      <p class="row__actions"><a class="link-arrow" href="{{ base }}/research/{{ item.slug }}/">{% if zh %}阅读项目页{% else %}Read the project{% endif %}</a></p>
+    </div>
+    <a class="entry__thumb" href="{{ base }}/research/{{ item.slug }}/" tabindex="-1" aria-hidden="true">
+      <img src="{{ item.thumb | relative_url }}" alt="" width="900" height="520" loading="lazy" decoding="async">
+      <span class="entry__thumb-note">{% if zh %}{{ item.thumb_note_zh }}{% else %}{{ item.thumb_note_en }}{% endif %}</span>
+    </a>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="wrap" aria-labelledby="earlier-h">
+  <header class="section-head">
+    <h2 id="earlier-h">{% if zh %}其他工作{% else %}Earlier &amp; adjacent work{% endif %}</h2>
+    <p>{% if zh %}早期项目说明我的方法如何积累；医学图像工作补充了跨数据集评估的经验。{% else %}Earlier projects show how the methods accumulated; the medical-image work adds cross-dataset evaluation experience.{% endif %}</p>
+  </header>
+  {% for item in other %}
+  {% assign title_key = 'title_' | append: lang %}{% assign summary_key = 'summary_' | append: lang %}
+  {% assign period_key = 'period_' | append: lang %}{% assign role_key = 'role_' | append: lang %}
+  {% assign tags_key = 'tags_' | append: lang %}
+  <article class="row" id="project-{{ item.id }}">
+    <div class="row__rail">
+      <p class="rail-strong num">{{ item[period_key] }}</p>
+      <p>{{ item[tags_key] | join: " · " }}</p>
+    </div>
+    <div class="row__body">
+      <h3 class="row__title">{{ item[title_key] }}</h3>
+      <p class="row__note">{% if item.advisor_url %}<a href="{{ item.advisor_url }}" rel="noopener">{{ item[role_key] }}</a>{% else %}{{ item[role_key] }}{% endif %}</p>
+      <p>{{ item[summary_key] }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="wrap" id="publications" aria-labelledby="pubs-h">
+  <header class="section-head">
+    <h2 id="pubs-h">{{ t.pub_title }}</h2>
+    <p>{{ t.pub_sub }}</p>
+  </header>
+  {% for pub in pubs.published %}
+  <div class="pub">
+    <div class="pub__rail">{{ t.pub_published }} · 01</div>
+    <div class="pub__body">
+      <p class="pub__title">{{ pub.title }}</p>
+      <p class="pub__authors">{{ pub.authors }}</p>
+      <p class="pub__venue"><em>{{ pub.venue }}</em>{% if zh %} · {{ pub.note_zh }}{% else %} · {{ pub.note_en }}{% endif %} · <a href="{{ pub.doi }}" rel="noopener">{{ pub.doi_label }} ↗</a></p>
+    </div>
+  </div>
+  {% endfor %}
+  <details class="pub-group" open>
+    <summary>{{ t.pub_prep }} · {{ pubs.preparation | size }}</summary>
+    {% for pub in pubs.preparation %}
+    <div class="pub">
+      <div class="pub__rail num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</div>
+      <div class="pub__body">
+        <p class="pub__title">{{ pub.title }}</p>
+        <p class="pub__venue">{% if zh %}{{ pub.note_zh }}{% else %}{{ pub.note_en }}{% endif %}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </details>
+  <p class="note-box">{{ t.pub_note }}</p>
+</section>

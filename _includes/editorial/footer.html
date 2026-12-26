@@ -1,0 +1,29 @@
+{% assign is_zh = false %}{% if page.lang == 'zh-CN' %}{% assign is_zh = true %}{% endif %}
+{% assign base = '' %}{% if is_zh %}{% assign base = '/zh' %}{% endif %}
+<dialog class="ed-dialog" id="wechat-dialog" aria-labelledby="wechat-title">
+  <div class="ed-dialog__inner">
+    <button type="button" class="ed-dialog__close" data-dialog-close>{% if is_zh %}关闭 ×{% else %}Close ×{% endif %}</button>
+    <h2 id="wechat-title" class="visually-hidden">{% if is_zh %}微信二维码{% else %}WeChat QR code{% endif %}</h2>
+    <div class="ed-dialog__qr" data-qr-src="{{ '/images/personal/wechat.jpg' | relative_url }}" data-qr-alt="{% if is_zh %}微信二维码{% else %}WeChat QR code{% endif %}"></div>
+    <p>{% if is_zh %}扫码添加微信，欢迎备注姓名与来意。{% else %}Scan to connect on WeChat. Please include your name and a short introduction.{% endif %}</p>
+  </div>
+</dialog>
+<footer class="ed-footer">
+  <div class="ed-footer__inner">
+    <p class="ed-footer__call">{% if is_zh %}一起聊聊视觉与空间。<br><a href="mailto:yi-kai.wu@connect.polyu.hk">yi-kai.wu@connect.polyu.hk</a>{% else %}Let’s talk vision &amp; space.<br><a href="mailto:yi-kai.wu@connect.polyu.hk">yi-kai.wu@connect.polyu.hk</a>{% endif %}</p>
+    <div class="ed-footer__links">
+      <a href="{{ base | append: '/research/' | relative_url }}">{% if is_zh %}研究{% else %}Research{% endif %}</a>
+      <a href="{{ base | append: '/projects/' | relative_url }}">{% if is_zh %}项目{% else %}Projects{% endif %}</a>
+      <a href="{{ base | append: '/notes/' | relative_url }}">{% if is_zh %}笔记{% else %}Notes{% endif %}</a>
+      <a href="{{ base | append: '/atlas/' | relative_url }}">{% if is_zh %}地图{% else %}Atlas{% endif %}</a>
+      <a href="{{ base | append: '/beyond/' | relative_url }}">{% if is_zh %}生活{% else %}Beyond{% endif %}</a>
+      <a href="https://github.com/Fwrog" rel="me">GitHub</a>
+      <a href="https://orcid.org/0009-0004-2501-7877" rel="me">ORCID</a>
+      <a href="{{ '/files/Yikai_Wu_CV.pdf' | relative_url }}">{% if is_zh %}英文 CV{% else %}CV (PDF){% endif %}</a>
+    </div>
+    <div class="ed-footer__band">
+      <p>© {{ site.time | date: "%Y" }} {% if is_zh %}吴艺楷 Yikai Wu · 香港{% else %}Yikai Wu · Hong Kong{% endif %}</p>
+      <p>{% if is_zh %}底图：Natural Earth（公有领域）· 字体：Newsreader、IBM Plex Sans（SIL OFL）{% else %}Basemap: Natural Earth (public domain) · Type: Newsreader, IBM Plex Sans (SIL OFL){% endif %}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign notes = site.data.site.notes %}
+<div class="wrap page-head">
+  <h1 class="page-head__title">{{ site.data.site.home[lang].notes_title }}</h1>
+</div>
+<section class="wrap" aria-label="{% if zh %}笔记列表{% else %}Note list{% endif %}">
+  <div class="note-list">
+    {% for note in notes %}
+    {% assign dkey = 'date_display_' | append: lang %}{% assign ckey = 'cat_' | append: lang %}{% assign tkey = 'title_' | append: lang %}{% assign ekey = 'excerpt_' | append: lang %}
+    <article class="note-item">
+      <p class="note-item__when"><time datetime="{{ note.date }}">{{ note[dkey] }}</time></p>
+      <div class="note-item__body">
+        <h3><a href="{{ base }}/notes/{{ note.slug }}/">{{ note[tkey] }}</a></h3>
+        <p>{{ note[ekey] }}</p>
+      </div>
+      <p class="note-item__cat">{{ note[ckey] }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>

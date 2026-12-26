@@ -1,0 +1,4 @@
+<script defer src="{{ '/assets/js/editorial.js' | relative_url }}?v=20261225-atlas"></script>
+{% if page.demo %}<script defer src="{{ '/assets/js/demo-' | append: page.demo | append: '.js' | relative_url }}?v=20261225-atlas"></script>{% endif %}
+{% if page.filmmap %}<script defer src="{{ '/assets/js/filmmap.js' | relative_url }}?v=20261225-atlas"></script>{% endif %}
+{% include analytics.html %}

@@ -64,13 +64,23 @@ author:
   wikipedia        :
 
 
+# Collections
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+
 # Reading Files
 include:
   - .htaccess
   - _pages
+  - _notes
   - files
 exclude:
   - docs
+  - redesign-preview
+  - images/projects/hkfilmmap-web.png
+  - _application
   - design.md
   - google_scholar_crawler
   - "*.sublime-project"

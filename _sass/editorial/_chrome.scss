@@ -1,0 +1,221 @@
+/* ---------- Chrome: header and footer ---------- */
+
+.ed-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ed-header__inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0.85rem var(--gutter);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+
+.ed-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.ed-wordmark span {
+  color: var(--faint);
+  font-size: 0.92em;
+  margin-left: 0.45em;
+}
+
+.ed-wordmark:hover {
+  color: var(--accent);
+}
+
+.ed-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.9rem, 2.2vw, 1.9rem);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.ed-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ed-nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--rule-2);
+}
+
+.ed-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.ed-lang {
+  margin-left: var(--space-3);
+  padding-left: clamp(0.9rem, 2vw, 1.4rem);
+  border-left: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.ed-lang a {
+  color: var(--faint);
+}
+
+.ed-lang a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .ed-header__inner {
+    flex-wrap: wrap;
+    gap: 0.2rem var(--space-4);
+    padding-block: 0.65rem;
+  }
+  .ed-lang {
+    margin-left: auto;
+    border-left: 0;
+    padding-left: 0;
+    order: 2;
+  }
+  .ed-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 1.05rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: var(--text-meta);
+    padding-bottom: 0.1rem;
+  }
+  .ed-nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.ed-footer {
+  border-top: 1px solid var(--rule);
+  margin-top: var(--space-9);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.ed-footer__inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-5) var(--space-7);
+  align-items: end;
+}
+
+.ed-footer__call {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+  margin: 0;
+}
+
+.ed-footer__call a {
+  color: var(--accent);
+  text-decoration-color: var(--rule-2);
+}
+
+.ed-footer__call a:hover {
+  color: var(--route-ink);
+}
+
+.ed-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  justify-content: flex-end;
+}
+
+.ed-footer__links a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ed-footer__links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ed-footer__band {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-footer__band p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .ed-footer__inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .ed-footer__links {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Plate layers: the atlas swaps an East-Asia sheet for a Pearl River Delta close-up ---------- */
+.plate__layer[hidden] { display: none; }
+.plate__layer .plate__svg { display: block; }
+.atlas-readout { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
+.atlas-readout__text { flex: 1 1 22rem; }
+.atlas-readout__link[hidden] { display: none; }
+.chapter__what { display: block; }
+.map-stop.is-active circle { stroke-width: 2.4; }
+.map-stop.is-active .map-stop-label { font-weight: 600; fill: var(--ink); }
+.chapter.is-selected .chapter__what { color: var(--ink-2); }
+.plate { margin: 0; }
+
+/* Touch targets: keep inline navigation comfortably tappable */
+.ed-nav a { padding-block: 0.5rem; margin-block: -0.5rem; }
+.ed-wordmark { padding-block: 0.35rem; margin-block: -0.35rem; }
+.ed-footer__links a { padding-block: 0.25rem; }
+.link-arrow { display: inline-block; padding-block: 0.25rem; }
+.hero__links a, .hero__links button { padding-block: 0.3rem; }
+.row__title a, .entry__body h3 a, .note-item__body h3 a { display: inline-block; padding-block: 0.15rem; }
+.contents a { padding-block: 0.12rem; }
+
+.ed-lang a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  margin-block: -0.4rem;
+}

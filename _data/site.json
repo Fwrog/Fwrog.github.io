@@ -1,0 +1,912 @@
+{
+  "profile": {
+    "name_en": "Yikai Wu",
+    "name_zh": "吴艺楷",
+    "role_en": "M.Sc. student, Urban Informatics and Smart Cities · The Hong Kong Polytechnic University",
+    "role_zh": "香港理工大学 · 城市信息学与智慧城市硕士在读",
+    "email": "yi-kai.wu@connect.polyu.hk",
+    "github": "https://github.com/Fwrog",
+    "orcid": "https://orcid.org/0009-0004-2501-7877",
+    "researchgate": "https://www.researchgate.net/profile/Yikai-Wu-3",
+    "cv": "/files/Yikai_Wu_CV.pdf",
+    "portrait": "/images/personal/yikai-wu-web.webp",
+    "portrait_w": 444,
+    "portrait_h": 646
+  },
+  "stops": [
+    {
+      "id": "hefei",
+      "name_en": "Hefei",
+      "name_zh": "合肥",
+      "period": "2003–2021",
+      "role_en": "Growing up and school",
+      "role_zh": "成长与求学",
+      "coord": "31.82°N 117.23°E",
+      "lat": 31.8206,
+      "lng": 117.2272,
+      "note_en": "Primary school through high school in Hefei.",
+      "note_zh": "小学、初中和高中均在合肥就读。",
+      "schools_en": [
+        "Xiyuan Xincun Primary School, South Campus",
+        "Hefei No. 50 Middle School, Swan Lake Campus",
+        "Heng’an School, Gangji, Changfeng"
+      ],
+      "schools_zh": [
+        "西园新村小学南区",
+        "合肥市第五十中学天鹅湖校区",
+        "长丰岗集衡安学校"
+      ],
+      "href": "/beyond/#hefei"
+    },
+    {
+      "id": "chengdu",
+      "name_en": "Chengdu",
+      "name_zh": "成都",
+      "period": "2021–2025",
+      "role_en": "B.Eng., Remote Sensing Science and Technology · Southwest Jiaotong University",
+      "role_zh": "遥感科学与技术 · 工学学士 · 西南交通大学",
+      "coord": "30.75°N 103.99°E",
+      "lat": 30.7522,
+      "lng": 103.9865,
+      "note_en": "Learned to measure from images: stereo depth, field datasets, vegetation models.",
+      "note_zh": "在这里学习从图像中获取空间信息：双目深度、现场数据集、植被模型。",
+      "href": "/research/#railway"
+    },
+    {
+      "id": "hongkong",
+      "name_en": "Hong Kong",
+      "name_zh": "香港",
+      "period": "2025–2027",
+      "role_en": "M.Sc., Urban Informatics and Smart Cities · The Hong Kong Polytechnic University",
+      "role_zh": "城市信息学与智慧城市硕士 · 香港理工大学",
+      "coord": "22.30°N 114.18°E",
+      "lat": 22.3047,
+      "lng": 114.1796,
+      "note_en": "From detection to spatial understanding — multi-view measurement, street views, film maps.",
+      "note_zh": "从检测走向空间理解——多视角量测、街景分析、电影地图。",
+      "href": "/research/#rgbd"
+    },
+    {
+      "id": "harbin",
+      "name_en": "Harbin",
+      "name_zh": "哈尔滨工业大学",
+      "period": "2026",
+      "role_en": "Seven-day workshop on historic urban space computing and modelling · HIT",
+      "role_zh": "城市历史空间计算与建模研习营（七天）· 哈尔滨工业大学",
+      "coord": "45.80°N 126.54°E",
+      "lat": 45.8038,
+      "lng": 126.535,
+      "note_en": "A week of computational city science, away from my home campus.",
+      "note_zh": "走出本校的一周计算城市科学研习。",
+      "href": "/beyond/#harbin"
+    }
+  ],
+  "home": {
+    "en": {
+      "atlas_title": "Personal atlas",
+      "atlas_sub": "Hefei → Chengdu → Hong Kong. Select a place to see what it holds.",
+      "atlas_reset": "Full route",
+      "atlas_coord": "Stop coordinates",
+      "atlas_credit": "Natural Earth 1:50m · schematic route, not a travel log",
+      "research_title": "Selected research",
+      "research_more": "All research",
+      "pub_title": "Publications",
+      "pub_sub": "One published review; three manuscripts in preparation, listed separately.",
+      "pub_note": "Ongoing manuscripts are listed separately from published articles. Authorship on ongoing work remains subject to confirmation.",
+      "pub_published": "Published",
+      "pub_prep": "In preparation",
+      "notes_title": "Research notes",
+      "notes_more": "All notes",
+      "projects_more": "Project details",
+      "beyond_title": "Beyond research",
+      "updates_more": "About & timeline"
+    },
+    "zh": {
+      "atlas_title": "个人地图",
+      "atlas_sub": "合肥 → 成都 → 香港。选择一个地点，看看那里有什么。",
+      "atlas_reset": "完整路线",
+      "atlas_coord": "地点坐标",
+      "atlas_credit": "Natural Earth 1:50m · 示意路线，并非旅行记录",
+      "research_title": "代表性研究",
+      "research_more": "全部研究",
+      "pub_title": "论文",
+      "pub_sub": "一篇已发表综述；三篇准备中的稿件单独列出。",
+      "pub_note": "在研稿件与已发表论文分别列出；进行中工作的作者安排仍以最终确认为准。",
+      "pub_published": "已发表",
+      "pub_prep": "准备中",
+      "notes_title": "研究笔记",
+      "notes_more": "全部笔记",
+      "projects_more": "项目详情",
+      "beyond_title": "研究之外",
+      "updates_more": "关于与时间线"
+    }
+  },
+  "research": [
+    {
+      "id": "rgbd",
+      "slug": "rgbd-defect-measurement",
+      "flagship": true,
+      "years": "2025–present",
+      "period_en": "2025 – present",
+      "period_zh": "2025 – 至今",
+      "role_en": "Research Assistant · Joint Laboratory for Marine Infrastructure, PolyU",
+      "role_zh": "研究助理 · 香港理工大学海洋基础设施联合实验室",
+      "advisor_en": "Supervisor: Dr. Rongpan Hu",
+      "advisor_zh": "导师：Dr. Rongpan Hu",
+      "advisor_url": "https://www.polyu.edu.hk/cee/people/academic-staff/dr-rongpan-hu/?sc_lang=en",
+      "title_en": "Multi-view RGB-D defect measurement",
+      "title_zh": "多视角 RGB-D 缺陷量测",
+      "dek_en": "Can several ordinary views of the same crack become one consistent physical measurement?",
+      "dek_zh": "同一道裂缝的多次普通观测，能否成为一组一致的物理量测？",
+      "why_en": "In infrastructure inspection, a single photograph tells you that a crack exists, not how long it is. I want image-based detections to become physical measurements that stay consistent when the viewpoint and visibility change — and to understand where that consistency breaks.",
+      "why_zh": "在基础设施检测中，一张照片只能告诉你裂缝存在，却不能告诉你它有多长。我希望图像检测能成为在视角和可见性变化时仍然一致的物理量测，并弄清这种一致性在哪些情况下会失效。",
+      "tags_en": [
+        "RGB-D",
+        "3D vision",
+        "Infrastructure inspection"
+      ],
+      "tags_zh": [
+        "RGB-D",
+        "三维视觉",
+        "基础设施检测"
+      ],
+      "thumb": "/images/projects/realsense-charuco.png",
+      "thumb_alt_en": "Charuco calibration target used for camera calibration",
+      "thumb_alt_zh": "用于相机标定的 Charuco 标定板",
+      "thumb_note_en": "Calibration target (project photo)",
+      "thumb_note_zh": "标定板（项目照片）",
+      "steps_en": [
+        "Observe",
+        "Associate",
+        "Fuse",
+        "Measure"
+      ],
+      "steps_zh": [
+        "观测",
+        "目标关联",
+        "多视角融合",
+        "物理量测"
+      ],
+      "method_short_en": "Semantic segmentation, marker-based pose estimation, cross-view target association and quality-gated fusion in a shared metric reference frame.",
+      "method_short_zh": "语义分割、标记物位姿估计、跨视角目标关联与质量门控融合，统一到同一度量参考系。",
+      "metric": "RGB-D",
+      "metric_label_en": "multiple views · one metric frame",
+      "metric_label_zh": "多视角 · 统一度量参考系",
+      "page": {
+        "en": {
+          "question": "How do you measure a crack in millimetres from photographs?",
+          "motivation": [
+            "Concrete cracks and spalling are recorded by eye or by a single image. Both give a presence judgement; neither gives a length, an area or a depth that another inspector could reproduce. My work asks a narrower question: if the same physical target is observed from several views, can those observations be fused into one measurement — in one metric reference frame — that is accurate enough to be useful?",
+            "The hard part is not detection. It is that a view sees only part of a defect, from an angle, at a distance, with its own calibration error. A measurement is only as good as the association between views and the quality of what each view contributes."
+          ],
+          "approach": "The pipeline treats each view as a partial measurement and keeps a single metric reference frame. A view is only allowed to contribute when its pose and its segmentation pass a quality gate; views are associated to the same physical target before they are fused.",
+          "results_note": "Reported on a small, carefully measured set of targets — six cracks and two spalling regions — so these are accuracy figures for a prototype, not a benchmark result. The manuscript is in preparation.",
+          "demo_title": "A small illustration of why one view is not enough",
+          "demo_text": "Move the viewpoint below and watch how a single view under-reports a crack, while several views from different angles pull the estimate back toward the true length. This is a schematic demo of the idea (a simple geometric model), not experimental data.",
+          "limitations": [
+            "The current evaluation covers 6 crack and 2 spalling targets; a larger, more varied set is needed before generalising.",
+            "The method relies on markers placed in the scene for pose estimation.",
+            "The quality gate filters views without explicitly modelling their uncertainty."
+          ]
+        },
+        "zh": {
+          "question": "如何从照片中以毫米为单位量测一道裂缝？",
+          "motivation": [
+            "混凝土裂缝和剥落，目前多靠肉眼或单张照片记录。两者给出的都是“有没有”，而不是另一位检查员可以复现的长度、面积或深度。我的工作问一个更窄的问题：如果同一个物理目标被多个视角观测，这些观测能否在同一个度量参考系里融合成一次足够准确的量测？",
+            "难点不在检测本身，而在于每个视角只看到缺陷的一部分——有角度、有距离、有各自的标定误差。量测的好坏，取决于视角之间能否正确关联，以及每个视角贡献的质量。"
+          ],
+          "approach": "这条流程把每个视角都当作一次不完整的量测，并维护同一个度量参考系。只有位姿和分割都通过质量门控的视角才被允许参与融合；融合之前，先要把不同视角关联到同一个物理目标上。",
+          "results_note": "结果来自一组数量不多、经过仔细测量的目标——6 个裂缝目标与 2 个剥落区域——因此这些是原型阶段的精度数据，不是基准测试结论。论文正在准备中。",
+          "demo_title": "一个说明“为什么一个视角不够”的小演示",
+          "demo_text": "拖动下面的视角，看单一视角如何低估裂缝长度，而来自不同角度的多个视角如何把估计拉回真实长度。这是对思路的示意演示（一个简单的几何模型），不是实验数据。",
+          "limitations": [
+            "当前评估覆盖 6 个裂缝目标和 2 个剥落区域；在推广之前需要更大、更多样的目标集。",
+            "位姿估计依赖场景中预先布置的标记物。",
+            "质量门控用于筛选观测视角，没有显式建模各视角的不确定性。"
+          ]
+        }
+      },
+      "rail_en": "Research Assistant · PolyU",
+      "rail_zh": "研究助理 · 香港理工大学",
+      "results": [
+        {
+          "value": "2.17",
+          "unit": "mm",
+          "label_en": "MAE · crack length",
+          "label_zh": "裂缝长度 MAE",
+          "cond_en": "6 crack targets",
+          "cond_zh": "6 个裂缝目标"
+        },
+        {
+          "value": "0.22",
+          "unit": "mm",
+          "label_en": "MAE · mean crack width",
+          "label_zh": "平均宽度 MAE",
+          "cond_en": "6 crack targets",
+          "cond_zh": "6 个裂缝目标"
+        },
+        {
+          "value": "2.90",
+          "unit": "%",
+          "label_en": "MARE · spalling area",
+          "label_zh": "剥落面积 MARE",
+          "cond_en": "2 spalling targets",
+          "cond_zh": "2 个剥落区域"
+        },
+        {
+          "value": "3.21",
+          "unit": "%",
+          "label_en": "MARE · mean spalling depth",
+          "label_zh": "平均深度 MARE",
+          "cond_en": "2 spalling targets",
+          "cond_zh": "2 个剥落区域"
+        }
+      ]
+    },
+    {
+      "id": "railway",
+      "slug": "tunnel-conduit-localisation",
+      "flagship": true,
+      "years": "2023–2024",
+      "period_en": "2023 – 2024",
+      "period_zh": "2023 – 2024",
+      "role_en": "Student project leader · VGE Laboratory, Southwest Jiaotong University",
+      "role_zh": "大学生科研训练项目负责人 · 西南交通大学 VGE 实验室",
+      "advisor_en": "Advisor: Prof. Min Chen",
+      "advisor_zh": "导师：Prof. Min Chen",
+      "advisor_url": "https://faculty.swjtu.edu.cn/chenmin/zh_CN/index.htm",
+      "title_en": "Tunnel conduit detection and localisation",
+      "title_zh": "隧道小导管检测与定位",
+      "dek_en": "From “is the conduit there?” to “where exactly is it, and how far apart are they?”",
+      "dek_zh": "从“导管在不在”，到“它具体在哪里、间距是多少”。",
+      "why_en": "During tunnel advance-support construction, checking conduit presence, position and spacing is mostly manual, and manual checks leave little quantitative record. As a student project leader I wanted to see whether an ordinary stereo camera and a detector could produce a record an engineer could actually use.",
+      "why_zh": "在隧道超前支护施工中，检查小导管是否存在、位置和间距主要靠人工，留下的量化记录很少。作为学生项目负责人，我想看看一台普通双目相机加一个检测器，能否产出工程师真正可用的记录。",
+      "tags_en": [
+        "Object detection",
+        "Stereo geometry",
+        "Engineering prototype"
+      ],
+      "tags_zh": [
+        "目标检测",
+        "双目几何",
+        "工程原型"
+      ],
+      "thumb": "/images/projects/railway-vision.png",
+      "thumb_alt_en": "Schematic illustration of detection overlays on a tunnel view",
+      "thumb_alt_zh": "隧道视野上检测框的示意插图",
+      "thumb_note_en": "Concept illustration (not experimental output)",
+      "thumb_note_zh": "概念示意图（非实验结果）",
+      "steps_en": [
+        "Field images",
+        "Detection",
+        "Stereo depth",
+        "3D localisation"
+      ],
+      "steps_zh": [
+        "现场图像",
+        "目标检测",
+        "双目深度",
+        "三维定位"
+      ],
+      "method_short_en": "A 6,000+ image field dataset, YOLO detectors, and stereo calibration with SGBM depth to link detections to 3D positions.",
+      "method_short_zh": "6,000 余幅现场图像数据集、YOLO 检测器，结合双目标定与 SGBM 深度把检测关联到三维位置。",
+      "metric": "6,000+",
+      "metric_label_en": "field images",
+      "metric_label_zh": "幅现场图像",
+      "page": {
+        "en": {
+          "question": "Can a detector plus a stereo camera replace a tape measure in a tunnel?",
+          "motivation": [
+            "Advance-support conduits are checked during construction, often in poor light and cramped conditions. What engineers need is not a bounding box but a record: is a conduit present, where is it along the tunnel, and what is the spacing between neighbours. Manual inspection gives a qualitative answer at best.",
+            "This was my first attempt to close that gap, and the first time I led a small team through dataset construction, model training and a working prototype."
+          ],
+          "approach": "Field images were collected and labelled into a dataset of more than 6,000 images. A YOLO detector finds conduits in each frame; stereo calibration and SGBM depth estimation then turn the detection into a 3D location in the camera's frame.",
+          "results_note": "AP@0.5 ≈ 0.80 is a preliminary figure from the student project. A stricter AP was also recorded during the work but is not shown here until its IoU definition is confirmed. The prototype was an integrated detection–depth pipeline; pruning and ONNX deployment were explored, not shipped.",
+          "demo_title": "From box to position",
+          "demo_text": "Pick a detection in the schematic below to see how a 2D box plus a depth estimate becomes a 3D point. The scene and numbers are illustrative, not field measurements.",
+          "limitations": [
+            "The dataset comes from one project setting; performance on other tunnels or lighting is untested.",
+            "SGBM depth is sensitive to texture and lighting, so depth quality — not detection — is the likely bottleneck in the field.",
+            "No end-to-end field deployment: the prototype was evaluated offline."
+          ]
+        },
+        "zh": {
+          "question": "检测器加双目相机，能在隧道里替代卷尺吗？",
+          "motivation": [
+            "超前支护小导管要在施工过程中检查，现场往往光线差、空间窄。工程师需要的不是一个检测框，而是一份记录：导管是否存在、位于隧道哪个位置、相邻导管的间距是多少。人工检查最多只能给出定性判断。",
+            "这是我第一次尝试弥合这个差距，也是我第一次带领一个小团队完成数据集构建、模型训练和可运行的原型。"
+          ],
+          "approach": "我们采集并标注了 6,000 余幅现场图像。YOLO 检测器在每一帧中找出小导管；随后通过双目相机标定与 SGBM 深度估计，把检测结果转换为相机坐标系下的三维位置。",
+          "results_note": "AP@0.5 ≈ 0.80 是该学生项目阶段的初步结果。工作中还记录过一个更严格口径的 AP，但在确认其 IoU 定义之前暂不展示。原型是一套检测—深度一体化的流程；模型剪枝与 ONNX 部署做了探索，尚未交付。",
+          "demo_title": "从检测框到空间位置",
+          "demo_text": "在下方的示意图中点击一个检测框，看二维框加上深度估计如何变成三维点。场景与数值仅为示意，不是现场测量结果。",
+          "limitations": [
+            "数据集来自单一项目场景；在其他隧道或光照条件下的表现尚未测试。",
+            "SGBM 深度对纹理和光照敏感，因此现场真正的瓶颈更可能是深度质量，而不是检测。",
+            "没有完成端到端的现场部署：原型是在离线条件下评估的。"
+          ]
+        }
+      },
+      "rail_en": "Project leader · SWJTU",
+      "rail_zh": "项目负责人 · 西南交通大学",
+      "results": [
+        {
+          "value": "≈0.80",
+          "unit": "",
+          "label_en": "AP@0.5 · preliminary",
+          "label_zh": "AP@0.5 · 初步结果",
+          "cond_en": "student project stage",
+          "cond_zh": "学生项目阶段"
+        },
+        {
+          "value": "6,000+",
+          "unit": "",
+          "label_en": "field images in the dataset",
+          "label_zh": "数据集中的现场图像",
+          "cond_en": "collected and labelled",
+          "cond_zh": "采集并标注"
+        }
+      ]
+    },
+    {
+      "id": "urban",
+      "slug": "street-view-beauty-distinctiveness",
+      "flagship": true,
+      "years": "2026–present",
+      "period_en": "2026 – present",
+      "period_zh": "2026 – 至今",
+      "role_en": "M.Sc. Research Project · GIFT Lab, PolyU",
+      "role_zh": "硕士研究项目 · 香港理工大学 GIFT Lab",
+      "advisor_en": "Advisor: Prof. Xiao Li",
+      "advisor_zh": "导师：Prof. Xiao Li",
+      "advisor_url": "https://www.geo-gift-lab.com/people",
+      "title_en": "Beauty and distinctiveness in Hong Kong street views",
+      "title_zh": "香港街景美感与独特性",
+      "dek_en": "Which streets are both widely liked and unlike anywhere else — and where do people disagree?",
+      "dek_zh": "哪些街道既被广泛喜欢、又别处难寻——人们又在哪里意见不一？",
+      "why_en": "Average aesthetic scores flatten a street into one number. I am interested in two things they hide: whether a place is visually distinctive rather than merely pleasant, and how much evaluators disagree about it. Both seem important for understanding what makes an urban scene worth looking at.",
+      "why_zh": "平均审美分数会把一条街道压成一个数字。我关心它掩盖的两件事：一个地方是“好看”，还是“独特”；以及评价者之间在多大程度上意见不一。要理解什么样的城市场景值得一看，这两点都很重要。",
+      "tags_en": [
+        "Computer vision",
+        "Urban perception",
+        "GIS"
+      ],
+      "tags_zh": [
+        "计算机视觉",
+        "城市感知",
+        "GIS"
+      ],
+      "thumb": "/images/projects/china-chorokit.png",
+      "thumb_alt_en": "Illustrative choropleth-style graphic for urban analysis",
+      "thumb_alt_zh": "城市分析的示意分级设色图",
+      "thumb_note_en": "Concept illustration (not a result map)",
+      "thumb_note_zh": "概念示意图（非结果地图）",
+      "steps_en": [
+        "Street views",
+        "Ensemble",
+        "Distinctiveness",
+        "Spatial analysis"
+      ],
+      "steps_zh": [
+        "街景观测",
+        "模型集成",
+        "独特性分析",
+        "空间解释"
+      ],
+      "method_short_en": "A seven-encoder voting ensemble, 5,000-replicate bootstrap, and multi-layer kNN distinctiveness scoring, linked to spatial aggregation and GIS exports.",
+      "method_short_zh": "七编码器投票集成、5,000 次 bootstrap 分析与多层 kNN 独特性评分，并连接到空间聚合与 GIS 导出。",
+      "metric": "56,530",
+      "metric_label_en": "Hong Kong panoramas",
+      "metric_label_zh": "香港 街景全景图",
+      "page": {
+        "en": {
+          "question": "What does a city look like when you ask about distinctiveness, not just beauty?",
+          "motivation": [
+            "Most urban beauty studies report a mean score per image or per street. That is useful for ranking, but it hides two things I care about. First, a pleasant street can look like every other pleasant street; distinctiveness is a different property. Second, people disagree about beauty, and a mean quietly averages that disagreement away.",
+            "I wanted a pipeline that keeps both signals — distinctiveness and disagreement — and links them back to space, so that the output is something a geographer can map."
+          ],
+          "approach": "Seven image encoders vote on each view, and a 5,000-replicate bootstrap estimates how stable each prediction is. Distinctiveness is scored with a multi-layer k-nearest-neighbour approach across representation layers. Image-level predictions are then aggregated spatially and exported as GIS layers.",
+          "results_note": "Inference is complete on 56,530 panoramas (226,120 directional views). 435 view-level beauty–distinctiveness candidates were identified for subsequent spatial analysis. These are intermediate outputs of an ongoing project, not final conclusions.",
+          "demo_title": "What the disagreement signal looks like",
+          "demo_text": "The chart below is a schematic of how a bootstrap distribution can be summarised: the mean says “pleasant”, the spread says “people differ”. Move the slider to see how the same mean can hide very different agreement. Illustrative data only.",
+          "limitations": [
+            "Beauty and distinctiveness are model predictions, not human judgements collected for this study.",
+            "The 435 candidates are a shortlist for analysis, not a validated ranking of places.",
+            "Spatial aggregation is descriptive so far; causal or planning claims would need further work."
+          ]
+        },
+        "zh": {
+          "question": "当我们不只问“美不美”，还问“独不独特”，城市会是什么样子？",
+          "motivation": [
+            "大多数城市美感研究给出的是每张图或每条街的平均分。这对排序有用，却掩盖了我关心的两件事。第一，一条好看的街道可能和所有好看的街道长得一样；“独特性”是另一种属性。第二，人们对美的判断并不一致，而平均值悄悄把这种分歧抹平了。",
+            "我想要一条流程，同时保留这两个信号——独特性与分歧——并把它们连接回空间，使输出成为地理学者可以制图的东西。"
+          ],
+          "approach": "七个图像编码器对每个视图投票，并用 5,000 次 bootstrap 估计每个预测的稳定性。独特性通过跨表示层的多层 k 近邻方法评分。图像级预测随后做空间聚合，并导出为 GIS 图层。",
+          "results_note": "已完成 56,530 幅全景图（226,120 个方向视图）的推理。筛选出 435 个视图级“美感—独特性”候选，用于后续空间分析。这些是在研项目的中间产出，不是最终结论。",
+          "demo_title": "“分歧”信号长什么样",
+          "demo_text": "下图示意如何概括一个 bootstrap 分布：均值说“好看”，离散程度说“意见不一”。拖动滑块，看同一个均值如何掩盖截然不同的共识程度。仅为示意数据。",
+          "limitations": [
+            "美感与独特性是模型预测，不是本研究收集的人工评价。",
+            "435 个候选是供分析用的短名单，不是经过验证的地点排名。",
+            "目前的空间聚合是描述性的；若要用于因果或规划层面的结论，还需要进一步工作。"
+          ]
+        }
+      },
+      "rail_en": "M.Sc. project · GIFT Lab",
+      "rail_zh": "硕士项目 · GIFT Lab",
+      "results": [
+        {
+          "value": "56,530",
+          "unit": "",
+          "label_en": "panoramas processed",
+          "label_zh": "已处理全景图",
+          "cond_en": "inference complete",
+          "cond_zh": "推理已完成"
+        },
+        {
+          "value": "226,120",
+          "unit": "",
+          "label_en": "directional views",
+          "label_zh": "方向视图",
+          "cond_en": "four per panorama",
+          "cond_zh": "每幅全景四个方向"
+        },
+        {
+          "value": "435",
+          "unit": "",
+          "label_en": "view-level candidates",
+          "label_zh": "视图级候选",
+          "cond_en": "beauty + distinctiveness",
+          "cond_zh": "兼具美感与独特性"
+        },
+        {
+          "value": "7",
+          "unit": "",
+          "label_en": "encoders in the voting ensemble",
+          "label_zh": "投票集成中的编码器",
+          "cond_en": "5,000-replicate bootstrap",
+          "cond_zh": "5,000 次 bootstrap"
+        }
+      ]
+    }
+  ],
+  "other": [
+    {
+      "id": "nerf",
+      "years": "2024",
+      "period_en": "Apr – Jul 2024",
+      "period_zh": "2024.04 – 2024.07",
+      "role_en": "Student Research Training Program · Advisor: Prof. Guoxiang Liu",
+      "role_zh": "大学生科研训练项目 · 导师：Prof. Guoxiang Liu",
+      "advisor_url": "https://faculty.swjtu.edu.cn/liuguoxiang",
+      "title_en": "Reconstructing historic buildings with NeRF",
+      "title_zh": "用 NeRF 重建历史建筑",
+      "summary_en": "Explored neural radiance fields for digitising historic buildings, using UAV and ground imagery collected at Wenshu Monastery in Chengdu.",
+      "summary_zh": "以成都文殊院的无人机与地面影像为对象，探索用神经辐射场（NeRF）记录和重建历史建筑。",
+      "tags_en": [
+        "NeRF",
+        "Photogrammetry",
+        "Heritage"
+      ],
+      "tags_zh": [
+        "NeRF",
+        "摄影测量",
+        "遗产数字化"
+      ]
+    },
+    {
+      "id": "gpp",
+      "years": "2024–2025",
+      "period_en": "Apr 2024 – Jul 2025",
+      "period_zh": "2024.04 – 2025.07",
+      "role_en": "Undergraduate thesis · Advisor: Prof. Xiaodan Wu",
+      "role_zh": "本科毕业论文 · 导师：Prof. Xiaodan Wu",
+      "advisor_url": "https://faculty.swjtu.edu.cn/wuxiaodan/zh_CN/index/837397/list/index.htm",
+      "title_en": "Fine-resolution GPP estimation for Chengdu",
+      "title_zh": "成都地区精细尺度 GPP 估算",
+      "summary_en": "Integrated HLS v2.0 imagery and FLUXNET observations in GEE, Python and MATLAB; built vegetation-specific SVM models and generated a fine-resolution GPP map for the Chengdu region as a basis for later comparison with coarser products such as MODIS.",
+      "summary_zh": "在 GEE、Python 与 MATLAB 中整合 HLS v2.0 影像和 FLUXNET 观测，建立按植被类型划分的 SVM 模型库，生成成都地区精细尺度 GPP 地图，为后续与 MODIS 等较粗分辨率产品比较提供基础。",
+      "tags_en": [
+        "Remote sensing",
+        "GEE",
+        "Ecological modelling"
+      ],
+      "tags_zh": [
+        "遥感",
+        "GEE",
+        "生态建模"
+      ]
+    },
+    {
+      "id": "medical",
+      "years": "2024–present",
+      "period_en": "Nov 2024 – present",
+      "period_zh": "2024.11 – 至今",
+      "role_en": "Lead researcher for computational implementation · Advisors: Prof. Yimeng Zhang, Dr. Ruixue Ai",
+      "role_zh": "计算实现负责人 · 导师：Prof. Yimeng Zhang、Dr. Ruixue Ai",
+      "title_en": "Medical-image analysis across datasets",
+      "title_zh": "跨数据集的医学图像分析",
+      "summary_en": "Worked on oral-image model evaluation across three datasets and built a web research platform linking image assessment with longitudinal follow-up. Validation-selected models reached test Macro-F1 of 0.921 internally (n=665), 0.885 on OMD (n=173) and 0.937 on OralTriD (n=80). Manuscript in preparation.",
+      "summary_zh": "负责口腔图像分析的计算实现：在三个数据集上评估模型，并开发把图像评估与长期随访连接起来的研究用 Web 平台。经验证集选择的模型测试 Macro-F1 为：内部数据集 0.921（n=665）、OMD 0.885（n=173）、OralTriD 0.937（n=80）。论文准备中。",
+      "tags_en": [
+        "Medical imaging",
+        "Evaluation",
+        "Web platform"
+      ],
+      "tags_zh": [
+        "医学影像",
+        "模型评估",
+        "Web 平台"
+      ]
+    }
+  ],
+  "publications": {
+    "published": [
+      {
+        "authors": "W. Fan, J. Xiao, <strong>Y. Wu</strong>, et al.",
+        "title": "A Review of Optimization Methods for Low-Altitude Aircraft Operations",
+        "venue": "Journal of Transportation Engineering and Information, 23(3), 37–59, 2025",
+        "doi": "https://doi.org/10.19961/j.cnki.1672-4747.2025.06.044",
+        "doi_label": "DOI",
+        "note_en": "in Chinese",
+        "note_zh": "中文"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "Target-level Multi-view RGB-D Quantification of Concrete Cracks and Spalling",
+        "note_en": "Manuscript in preparation",
+        "note_zh": "稿件准备中"
+      },
+      {
+        "title": "From Photographic Diagnosis to Disease Trajectories: An Integrated Artificial Intelligence Framework for Oral Potentially Malignant Disorders",
+        "note_en": "In preparation; anticipated second student author",
+        "note_zh": "准备中；预计第二学生作者"
+      },
+      {
+        "title": "Machine Learning in Alzheimer’s Disease: A Comprehensive Review of Methods, Data Modalities, and Future Directions",
+        "note_en": "In preparation",
+        "note_zh": "准备中"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "hkfilmmap",
+      "href_en": "/projects/hkfilmmap/",
+      "href_zh": "/zh/projects/hkfilmmap/",
+      "title_en": "HKFilmMap",
+      "title_zh": "HKFilmMap",
+      "kicker_en": "PolyU LSGI541 · Android coursework · Web atlas",
+      "kicker_zh": "理大 LSGI541 · Android 课程项目 · Web 地图",
+      "dek_en": "The catalogue covers 68 films and 142 scenes. Of 97 location records, 57 have coordinates you can explore on the map or use to plan a half-day walk.",
+      "dek_zh": "从 68 部香港电影的 142 条场景记录中整理出 97 条取景地记录。其中 57 处有可用坐标，可以在地图上浏览，也可以选几处排成半日行程。",
+      "thumb": "/images/projects/hkfilmmap-hero.png",
+      "thumb_alt_en": "HKFilmMap illustration: phone showing the map over the harbour",
+      "thumb_alt_zh": "HKFilmMap 插图：手机上显示的海港地图",
+      "thumb_note_en": "Project illustration",
+      "thumb_note_zh": "项目插图",
+      "links": [
+        {
+          "label_en": "Open the Web atlas",
+          "label_zh": "打开 Web 地图",
+          "url": "https://fwrog.github.io/HKFilmMap/",
+          "url_zh": "https://fwrog.github.io/HKFilmMap/?lang=zh",
+          "external": true
+        },
+        {
+          "label_en": "Project story",
+          "label_zh": "项目说明",
+          "url": "https://fwrog.github.io/HKFilmMap/project.html",
+          "url_zh": "https://fwrog.github.io/HKFilmMap/project.html?lang=zh",
+          "external": true
+        },
+        {
+          "label_en": "Course report (PDF)",
+          "label_zh": "课程报告（PDF）",
+          "url": "https://fwrog.github.io/HKFilmMap/report/HKFilmMap_Project_Report_Public.pdf",
+          "external": true
+        },
+        {
+          "label_en": "Source code",
+          "label_zh": "源代码",
+          "url": "https://github.com/Fwrog/HKFilmMap",
+          "external": true
+        }
+      ],
+      "rail_en": "HKFilmMap",
+      "rail_zh": "PolyU LSGI541 · 2025/26"
+    },
+    {
+      "id": "gee-agent-skill",
+      "href_en": "/projects/gee-agent-skill/",
+      "href_zh": "/zh/projects/gee-agent-skill/",
+      "title_en": "gee-agent-skill",
+      "title_zh": "gee-agent-skill",
+      "kicker_en": "Public Codex skill & Python CLI · v0.4.3 · MIT",
+      "kicker_zh": "公开 Codex skill 与 Python CLI · v0.4.3 · MIT",
+      "dek_en": "Turning a geospatial question into a reviewable Earth Engine workflow: plan, evidence, validation, controlled execution, trace.",
+      "dek_zh": "把一个地理空间问题变成可复查的 Earth Engine 工作流：计划、证据、验证、受控执行、运行记录。",
+      "thumb": "/images/projects/gee-agent-workflow.jpg",
+      "thumb_alt_en": "Illustration of the gee-agent-skill workflow",
+      "thumb_alt_zh": "gee-agent-skill 工作流示意图",
+      "thumb_note_en": "Project illustration",
+      "thumb_note_zh": "项目插图",
+      "links": [
+        {
+          "label_en": "Source code",
+          "label_zh": "源代码",
+          "url": "https://github.com/Fwrog/gee-agent-skill",
+          "external": true
+        },
+        {
+          "label_en": "Validation report",
+          "label_zh": "验证报告",
+          "url": "https://github.com/Fwrog/gee-agent-skill/blob/main/docs/validation/hk_ndvi_product_intercomparison_v03.md",
+          "external": true
+        }
+      ],
+      "rail_en": "gee-agent-skill",
+      "rail_zh": "v0.4.3 · MIT"
+    }
+  ],
+  "notes": [],
+  "beyond": {
+    "en": {
+      "title": "Beyond research",
+      "dek": "Campus life at Southwest Jiaotong University and a workshop at Harbin Institute of Technology.",
+      "sections": [
+        {
+          "id": "campus",
+          "title": "Campus & associations",
+          "intro": "Two years in the Surveying Association publicity team at SWJTU, and the people I met there.",
+          "photos": [
+            {
+              "src": "/images/personal/surveying-team-web.webp",
+              "w": 640,
+              "h": 427,
+              "alt_en": "Group photo of the surveying association publicity team",
+              "alt_zh": "测量协会宣传部合影",
+              "title_en": "With the publicity team",
+              "title_zh": "宣传部的朋友们",
+              "text_en": "Surveying Association, Southwest Jiaotong University. Publicity team member (19th committee) → Head of Publicity (20th committee), 2021–2023.",
+              "text_zh": "西南交通大学测量协会。第十九届宣传部部员 → 第二十届宣传部部长，2021–2023。"
+            },
+            {
+              "src": "/images/personal/surveying-association-web.webp",
+              "w": 640,
+              "h": 360,
+              "alt_en": "Large group photo of the surveying association",
+              "alt_zh": "测量协会大合影",
+              "title_en": "The association, together",
+              "title_zh": "测量协会合影",
+              "text_en": "Beyond surveying: time with the publicity team and friends from the association.",
+              "text_zh": "测量之外，也有宣传部的日常和一起活动的朋友们。"
+            },
+            {
+              "src": "/images/personal/debate-christmas-web.webp",
+              "w": 640,
+              "h": 426,
+              "alt_en": "People raising glasses at a Christmas dinner",
+              "alt_zh": "圣诞晚餐上举杯的人们",
+              "title_en": "Geosciences Debate Team",
+              "title_zh": "地学学院辩论队",
+              "text_en": "My first Christmas with the Geosciences debate team.",
+              "text_zh": "我在地学学院辩论队的第一次圣诞节。"
+            }
+          ]
+        },
+        {
+          "id": "harbin",
+          "title": "Harbin, 2026",
+          "intro": "Workshop on historic urban space computing and modelling at HIT, 2026.",
+          "photos": [
+            {
+              "src": "/images/journey/hit-workshop-2026-web.webp",
+              "w": 960,
+              "h": 640,
+              "alt_en": "Group photograph at the HIT workshop",
+              "alt_zh": "哈尔滨工业大学研习营合影",
+              "title_en": "Historic urban space computing & modelling workshop",
+              "title_zh": "城市历史空间计算与建模研习营",
+              "text_en": "Seven days at Harbin Institute of Technology. Group photograph supplied from the event.",
+              "text_zh": "为期七天，哈尔滨工业大学。照片来自本次活动。",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "id": "hefei",
+          "title": "Hefei",
+          "intro": "Hefei, 2003–2021.",
+          "photos": []
+        }
+      ]
+    },
+    "zh": {
+      "title": "研究之外",
+      "dek": "西南交通大学的校园生活与哈尔滨工业大学研习营。",
+      "sections": [
+        {
+          "id": "campus",
+          "title": "校园与社团",
+          "intro": "在西南交通大学测量协会宣传部的两年，以及在那里认识的人。",
+          "photos": [
+            {
+              "src": "/images/personal/surveying-team-web.webp",
+              "w": 640,
+              "h": 427,
+              "alt_en": "Group photo of the surveying association publicity team",
+              "alt_zh": "测量协会宣传部合影",
+              "title_en": "With the publicity team",
+              "title_zh": "宣传部的朋友们",
+              "text_en": "Surveying Association, Southwest Jiaotong University. Publicity team member (19th committee) → Head of Publicity (20th committee), 2021–2023.",
+              "text_zh": "西南交通大学测量协会。第十九届宣传部部员 → 第二十届宣传部部长，2021–2023。"
+            },
+            {
+              "src": "/images/personal/surveying-association-web.webp",
+              "w": 640,
+              "h": 360,
+              "alt_en": "Large group photo of the surveying association",
+              "alt_zh": "测量协会大合影",
+              "title_en": "The association, together",
+              "title_zh": "测量协会合影",
+              "text_en": "Beyond surveying: time with the publicity team and friends from the association.",
+              "text_zh": "测量之外，也有宣传部的日常和一起活动的朋友们。"
+            },
+            {
+              "src": "/images/personal/debate-christmas-web.webp",
+              "w": 640,
+              "h": 426,
+              "alt_en": "People raising glasses at a Christmas dinner",
+              "alt_zh": "圣诞晚餐上举杯的人们",
+              "title_en": "Geosciences Debate Team",
+              "title_zh": "地学学院辩论队",
+              "text_en": "My first Christmas with the Geosciences debate team.",
+              "text_zh": "我在地学学院辩论队的第一次圣诞节。"
+            }
+          ]
+        },
+        {
+          "id": "harbin",
+          "title": "哈尔滨工业大学，2026",
+          "intro": "哈尔滨工业大学城市历史空间计算与建模研习营，2026 年。",
+          "photos": [
+            {
+              "src": "/images/journey/hit-workshop-2026-web.webp",
+              "w": 960,
+              "h": 640,
+              "alt_en": "Group photograph at the HIT workshop",
+              "alt_zh": "哈尔滨工业大学研习营合影",
+              "title_en": "Historic urban space computing & modelling workshop",
+              "title_zh": "城市历史空间计算与建模研习营",
+              "text_en": "Seven days at Harbin Institute of Technology. Group photograph supplied from the event.",
+              "text_zh": "为期七天，哈尔滨工业大学。照片来自本次活动。",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "id": "hefei",
+          "title": "合肥",
+          "intro": "合肥，2003–2021。",
+          "photos": []
+        }
+      ]
+    }
+  },
+  "about": {
+    "en": {
+      "title": "About & timeline",
+      "dek": "A short version of who I am, and the record behind it.",
+      "bio": [
+        "I am Yikai Wu, an M.Sc. student in Urban Informatics and Smart Cities at The Hong Kong Polytechnic University, expecting to graduate in January 2027. Before that I studied Remote Sensing Science and Technology at Southwest Jiaotong University in Chengdu.",
+        "My work sits between computer vision and geospatial science: multi-view RGB-D measurement of infrastructure defects, street-view analysis of urban beauty and distinctiveness, and tools that make spatial analysis more reproducible.",
+        "I grew up in Hefei and studied in Chengdu and Hong Kong."
+      ],
+      "education_title": "Education",
+      "education": [
+        {
+          "when": "2025 – 2027 (expected)",
+          "school": "The Hong Kong Polytechnic University",
+          "url": "https://www.polyu.edu.hk/",
+          "degree_en": "M.Sc., Urban Informatics and Smart Cities · GPA 3.89/4.30",
+          "degree_zh": "城市信息学与智慧城市硕士 · GPA 3.89/4.30",
+          "note_en": "Core coursework: Remote Sensing Image Processing, Urban and Geospatial Big Data Analysis, Advanced GIS, Advanced Mobile GIS and Location-Based Services.",
+          "note_zh": "核心课程：遥感图像处理、城市与地理空间大数据分析、高级 GIS、高级移动 GIS 与位置服务。"
+        },
+        {
+          "when": "2021 – 2025",
+          "school": "Southwest Jiaotong University",
+          "url": "https://www.swjtu.edu.cn/",
+          "degree_en": "B.Eng., Remote Sensing Science and Technology · Average 84.44/100",
+          "degree_zh": "遥感科学与技术工学学士 · 平均分 84.44/100",
+          "note_en": "Core coursework: Computer Vision and Pattern Recognition, Photogrammetry and Remote Sensing, 3D Laser Scanning, Digital Image Processing, Quantitative Remote Sensing.",
+          "note_zh": "核心课程：计算机视觉与模式识别、摄影测量与遥感、三维激光扫描、数字图像处理、定量遥感。"
+        }
+      ],
+      "practice_title": "Practical experience",
+      "practice": "Engineering survey training with total station, RTK and CP III processing, plus C# tools for coordinates and databases. Data-collection internship on Zhengzhou Metro Line 8.",
+      "skills_title": "Working methods",
+      "skills": [
+        {
+          "k_en": "Remote sensing & GIS",
+          "k_zh": "遥感与 GIS",
+          "v": "Google Earth Engine · HLS · FLUXNET · spatial processing"
+        },
+        {
+          "k_en": "Vision",
+          "k_zh": "视觉",
+          "v": "OpenCV · RGB-D calibration · YOLO · NeRF"
+        },
+        {
+          "k_en": "Research software",
+          "k_zh": "研究软件",
+          "v": "Python · MATLAB · C/C++ · C# · Java/Android · Git · LaTeX · Markdown"
+        }
+      ],
+      "awards_title": "Awards",
+      "awards": "“都是粗心惹得错” · Third Prize, Primary School Mathematics Diary Competition · Shushan District · 2013",
+      "service_title": "Service & campus life",
+      "service": "Surveying Association, Southwest Jiaotong University · 2021–2023 · Publicity team member (19th committee) → Head of Publicity (20th committee).",
+      "contact_title": "Get in touch",
+      "contact": "Email is the best way to reach me. I am happy to talk about research, maps, or anything in between."
+    },
+    "zh": {
+      "title": "关于与时间线",
+      "dek": "一个简短版本的自我介绍，以及它背后的记录。",
+      "bio": [
+        "我是吴艺楷，目前在香港理工大学攻读城市信息学与智慧城市硕士，预计 2027 年 1 月毕业。本科就读于成都的西南交通大学遥感科学与技术专业。",
+        "我的工作处在计算机视觉与地理空间科学的交界：多视角 RGB-D 基础设施缺陷量测、城市街景美感与独特性分析，以及让空间分析更可复现的工具。",
+        "我在合肥长大，先后在成都和香港求学。"
+      ],
+      "education_title": "教育经历",
+      "education": [
+        {
+          "when": "2025 – 2027（预计）",
+          "school": "香港理工大学",
+          "url": "https://www.polyu.edu.hk/",
+          "degree_en": "M.Sc., Urban Informatics and Smart Cities · GPA 3.89/4.30",
+          "degree_zh": "城市信息学与智慧城市硕士 · GPA 3.89/4.30",
+          "note_en": "Core coursework: Remote Sensing Image Processing, Urban and Geospatial Big Data Analysis, Advanced GIS, Advanced Mobile GIS and Location-Based Services.",
+          "note_zh": "核心课程：遥感图像处理、城市与地理空间大数据分析、高级 GIS、高级移动 GIS 与位置服务。"
+        },
+        {
+          "when": "2021 – 2025",
+          "school": "西南交通大学",
+          "url": "https://www.swjtu.edu.cn/",
+          "degree_en": "B.Eng., Remote Sensing Science and Technology · Average 84.44/100",
+          "degree_zh": "遥感科学与技术工学学士 · 平均分 84.44/100",
+          "note_en": "Core coursework: Computer Vision and Pattern Recognition, Photogrammetry and Remote Sensing, 3D Laser Scanning, Digital Image Processing, Quantitative Remote Sensing.",
+          "note_zh": "核心课程：计算机视觉与模式识别、摄影测量与遥感、三维激光扫描、数字图像处理、定量遥感。"
+        }
+      ],
+      "practice_title": "实践经历",
+      "practice": "工程测量实习：全站仪、RTK、CP III 处理，以及 C# 坐标与数据库工具。郑州地铁 8 号线项目数据采集实习。",
+      "skills_title": "常用方法与工具",
+      "skills": [
+        {
+          "k_en": "Remote sensing & GIS",
+          "k_zh": "遥感与 GIS",
+          "v": "Google Earth Engine · HLS · FLUXNET · spatial processing"
+        },
+        {
+          "k_en": "Vision",
+          "k_zh": "视觉",
+          "v": "OpenCV · RGB-D calibration · YOLO · NeRF"
+        },
+        {
+          "k_en": "Research software",
+          "k_zh": "研究软件",
+          "v": "Python · MATLAB · C/C++ · C# · Java/Android · Git · LaTeX · Markdown"
+        }
+      ],
+      "awards_title": "奖项",
+      "awards": "《都是粗心惹得错》· 蜀山区小学生数学日记比赛三等奖 · 2013",
+      "service_title": "校园与社团",
+      "service": "西南交通大学测量协会 · 2021–2023 · 第十九届宣传部部员 → 第二十届宣传部部长。",
+      "contact_title": "联系我",
+      "contact": "邮件是联系我最好的方式。欢迎聊研究、聊地图，或者两者之间的一切。"
+    }
+  }
+}

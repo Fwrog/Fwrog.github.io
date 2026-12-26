@@ -1,14 +1,14 @@
 ---
-permalink: /
-title: ""
-excerpt: "Yikai Wu — Remote sensing, computer vision and urban applications"
+permalink: /about/
+layout: editorial
+title: "About & timeline"
+seo_title: "About & timeline"
+description: "Education, research experience and publications of Yikai Wu."
 lang: en
-nav_key: main_en
-body_class: portfolio-page
-author_profile: false
+nav: about
+body_class: about-page
+alt_url: /zh/about/
 redirect_from:
-  - /about/
   - /about.html
 ---
-
-{% include application-portfolio.html lang="en" %}
+{% include editorial/about.html lang="en" %}

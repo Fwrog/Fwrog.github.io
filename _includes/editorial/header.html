@@ -1,0 +1,16 @@
+{% assign is_zh = false %}{% if page.lang == 'zh-CN' %}{% assign is_zh = true %}{% endif %}
+{% assign base = '' %}{% if is_zh %}{% assign base = '/zh' %}{% endif %}
+<header class="ed-header">
+  <div class="ed-header__inner">
+    <a class="ed-wordmark" href="{{ base | append: '/' | relative_url }}">{% if is_zh %}吴艺楷 <span>Yikai Wu</span>{% else %}Yikai Wu <span>吴艺楷</span>{% endif %}</a>
+    <nav class="ed-nav" aria-label="{% if is_zh %}主导航{% else %}Primary{% endif %}">
+      <a href="{{ base | append: '/research/' | relative_url }}"{% if page.nav == 'research' %} aria-current="page"{% endif %}>{% if is_zh %}研究{% else %}Research{% endif %}</a>
+      <a href="{{ base | append: '/projects/' | relative_url }}"{% if page.nav == 'projects' %} aria-current="page"{% endif %}>{% if is_zh %}项目{% else %}Projects{% endif %}</a>
+      <a href="{{ base | append: '/notes/' | relative_url }}"{% if page.nav == 'notes' %} aria-current="page"{% endif %}>{% if is_zh %}笔记{% else %}Notes{% endif %}</a>
+      <a href="{{ base | append: '/atlas/' | relative_url }}"{% if page.nav == 'atlas' %} aria-current="page"{% endif %}>{% if is_zh %}地图{% else %}Atlas{% endif %}</a>
+      <a href="{{ base | append: '/beyond/' | relative_url }}"{% if page.nav == 'beyond' %} aria-current="page"{% endif %}>{% if is_zh %}生活{% else %}Beyond{% endif %}</a>
+      <a href="{{ base | append: '/about/' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>{% if is_zh %}关于{% else %}About{% endif %}</a>
+    </nav>
+    <span class="ed-lang"><a href="{{ page.alt_url | default: '/' | relative_url }}" hreflang="{% if is_zh %}en{% else %}zh-CN{% endif %}" lang="{% if is_zh %}en{% else %}zh-CN{% endif %}">{% if is_zh %}English{% else %}中文{% endif %}</a></span>
+  </div>
+</header>

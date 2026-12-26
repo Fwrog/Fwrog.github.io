@@ -1,0 +1,43 @@
+{% comment %}
+  Reusable atlas block: inline SVG plate + chapter list.
+  Parameters: view = east|pearl, lang = en|zh, uid, show_chapters = true|false, ratio (optional css aspect)
+{% endcomment %}
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign t = site.data.site.home[lang] %}
+{% assign view = include.view | default: 'east' %}
+{% assign uid = include.uid | default: view %}
+<div class="atlas" data-atlas="{{ view }}" data-lang="{{ lang }}">
+  <figure class="plate" data-map="static"{% if include.ratio %} style="--plate-ratio: {{ include.ratio }}"{% endif %}>
+    <div class="plate__layer plate__layer--east" data-plate-view="east">
+      {% include editorial/atlas.svg view="east" lang=lang uid=uid %}
+    </div>
+    {% if view == 'east' %}
+    <div class="plate__layer plate__layer--pearl" data-plate-view="pearl" hidden>
+      {% include editorial/atlas.svg view="pearl" lang=lang uid="pearl" %}
+    </div>
+    {% endif %}
+    <figcaption class="plate__credit" data-credit-east="{{ t.atlas_credit }}" data-credit-pearl="{% if zh %}Natural Earth 1:10m · 放大至香港及周边水域{% else %}Natural Earth 1:10m · close-up of Hong Kong and surrounding waters{% endif %}">{% if view == 'east' %}{{ t.atlas_credit }}{% else %}{% if zh %}Natural Earth 1:10m · 放大至香港及周边水域{% else %}Natural Earth 1:10m · close-up of Hong Kong and surrounding waters{% endif %}{% endif %}</figcaption>
+  </figure>
+  {% if include.show_chapters != false and view == 'east' %}
+  <div class="chapters">
+    <div class="chapters__head">
+      <p>{{ t.atlas_coord }} · <span class="num">22–46°N</span></p>
+      <button type="button" class="atlas-reset" hidden>{{ t.atlas_reset }} ↺</button>
+    </div>
+    {% for stop in site.data.site.stops %}
+    {% assign name_key = 'name_' | append: lang %}{% assign role_key = 'role_' | append: lang %}{% assign note_key = 'note_' | append: lang %}
+    <button type="button" class="chapter" data-stop="{{ stop.id }}" aria-pressed="false">
+      <span class="chapter__dot" aria-hidden="true"></span>
+      <span class="chapter__place">{{ stop[name_key] }}<small>{{ stop.period }}</small></span>
+      <span class="chapter__what">{{ stop[role_key] }}</span>
+      <span class="chapter__coord"><b>{{ stop.coord }}</b></span>
+    </button>
+    {% endfor %}
+    <p class="atlas-readout" aria-live="polite">
+      <span class="atlas-readout__text">{{ t.atlas_sub }}</span>
+      <a class="link-arrow atlas-readout__link" href="{{ base | append: '/atlas/' | relative_url }}" data-default-href="{{ base | append: '/atlas/' | relative_url }}" hidden></a>
+    </p>
+  </div>
+  {% endif %}
+</div>

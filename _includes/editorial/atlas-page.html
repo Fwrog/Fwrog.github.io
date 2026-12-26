@@ -1,0 +1,66 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign t = site.data.site.home[lang] %}
+
+<div class="wrap page-head">
+  <div>
+    <p class="kicker">{% if zh %}个人地图{% else %}Personal atlas{% endif %} · 22–46°N</p>
+    <h1 class="page-head__title">{% if zh %}三个地方，<br> 一条路线{% else %}Three places,<br> one route{% endif %}</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{% if zh %}合肥（2003–2021）→ 成都（2021–2025）→ 香港（2025–2027），以及 2026 年去哈尔滨工业大学的一周。{% else %}Hefei (2003–2021) → Chengdu (2021–2025) → Hong Kong (2025–2027), plus a week in Harbin in 2026.{% endif %}</p>
+  </div>
+  <div class="page-head__meta">
+    <p>{% if zh %}底图：Natural Earth 1:50m / 1:10m（公有领域）{% else %}Basemap: Natural Earth 1:50m / 1:10m (public domain){% endif %}</p>
+    <p>{% if zh %}路线为示意弧线，不是实际交通轨迹{% else %}Routes are schematic arcs, not travel tracks{% endif %}</p>
+  </div>
+</div>
+
+<section class="wrap atlas-page" aria-label="{% if zh %}地图{% else %}Map{% endif %}">
+  {% include editorial/atlas-block.html view="east" lang=lang uid="atlas" %}
+  <div class="atlas-lower">
+    <div class="atlas-lower__col">
+      <h2>{% if zh %}路线图例{% else %}Reading the route{% endif %}</h2>
+      <p>{% if zh %}实线连接合肥、成都和香港，虚线标出在哈尔滨参加的短期研习营。{% else %}The solid line connects Hefei, Chengdu and Hong Kong. The dashed line marks a short workshop in Harbin.{% endif %}</p>
+    </div>
+    <div class="atlas-lower__col">
+      <h2>{% if zh %}地图延伸{% else %}Where the map leads{% endif %}</h2>
+      <p>{% if zh %}个人地图连接着研究项目（<a href="{{ base }}/research/">研究</a>）、校园与交流（<a href="{{ base }}/beyond/">研究之外</a>），以及另一个公开地图作品 <a href="https://fwrog.github.io/HKFilmMap/" rel="noopener">HKFilmMap ↗</a>——它把香港的电影取景地放进了同一套视觉语言里。{% else %}The atlas connects to the research projects (<a href="{{ base }}/research/">research</a>), campus and exchange life (<a href="{{ base }}/beyond/">beyond research</a>), and another public map work, <a href="https://fwrog.github.io/HKFilmMap/" rel="noopener">HKFilmMap ↗</a> — which puts Hong Kong’s film locations into the same visual language.{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="stops-h">
+  <header class="section-head">
+    <h2 id="stops-h">{% if zh %}四个坐标{% else %}Four coordinates{% endif %}</h2>
+    <p>{% if zh %}每一站都链接到对应的研究或生活记录。{% else %}Each stop links to the research or life record behind it.{% endif %}</p>
+  </header>
+  {% for stop in site.data.site.stops %}
+  {% assign name_key = 'name_' | append: lang %}{% assign role_key = 'role_' | append: lang %}{% assign note_key = 'note_' | append: lang %}
+  <article class="row" id="{{ stop.id }}">
+    <div class="row__rail"><p class="rail-strong num">{{ stop.period }}</p><p class="num">{{ stop.coord }}</p></div>
+    <div class="row__body">
+      <h3 class="row__title"><a href="{{ stop.href | relative_url }}">{{ stop[name_key] }}</a></h3>
+      <p class="row__note">{{ stop[role_key] }}</p>
+      <p>{{ stop[note_key] }}</p>
+      {% if stop.id == 'hefei' %}
+      <ul class="row__facts">
+        {% for s in stop.schools_en %}<li>{% if zh %}{{ stop.schools_zh[forloop.index0] }}{% else %}{{ s }}{% endif %}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="wrap" aria-labelledby="film-h">
+  <header class="section-head">
+    <h2 id="film-h">{% if zh %}同一套视觉语言的另一张地图{% else %}Another map in the same visual language{% endif %}</h2>
+    <p>HKFilmMap · 57 {% if zh %}个可上图地点{% else %}mapped places{% endif %}</p>
+  </header>
+  <figure>
+    <a href="{{ base | append: '/projects/hkfilmmap/' | relative_url }}"><img src="{{ '/images/projects/hkfilmmap-hero.png' | relative_url }}" width="1693" height="929" loading="lazy" decoding="async" alt="{% if zh %}香港电影取景地地图项目插图{% else %}Illustration for the HKFilmMap project{% endif %}"></a>
+    <figcaption>{% if zh %}HKFilmMap 项目插图 · 浏览香港电影取景地{% else %}HKFilmMap project illustration · Explore filming locations in Hong Kong{% endif %}</figcaption>
+  </figure>
+</section>

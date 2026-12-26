@@ -1,0 +1,109 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+
+<div class="wrap page-head">
+  <div>
+    <p class="kicker"><a href="{{ base | append: '/projects/' | relative_url }}">{% if zh %}项目{% else %}Projects{% endif %}</a> · v0.4.3 · MIT</p>
+    <h1 class="page-head__title">gee-agent-skill</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{% if zh %}一个公开的 Codex skill 与 Python 命令行工具：把一个地理空间问题，变成可复查的 Google Earth Engine 工作流——计划、证据、验证、受控执行、运行记录。{% else %}A public Codex skill and Python CLI that turns a geospatial question into a reviewable Google Earth Engine workflow: plan, evidence, validation, controlled execution, trace.{% endif %}</p>
+  </div>
+  <div class="page-head__meta">
+    <p>{% if zh %}Python 3.10+ · MIT{% else %}Python 3.10+ · MIT{% endif %}</p>
+    <p>{% if zh %}公开仓库：Fwrog/gee-agent-skill{% else %}Public repo: Fwrog/gee-agent-skill{% endif %}</p>
+    <p><a href="https://github.com/Fwrog/gee-agent-skill" rel="noopener">{% if zh %}源代码 ↗{% else %}Source code ↗{% endif %}</a></p>
+  </div>
+</div>
+
+<section class="wrap article-layout">
+  <nav class="contents" aria-label="{% if zh %}本页目录{% else %}On this page{% endif %}">
+    <p>{% if zh %}本页目录{% else %}Contents{% endif %}</p>
+    <ol>
+      <li><a href="#why">{% if zh %}为什么做{% else %}Why{% endif %}</a></li>
+      <li><a href="#workflow">{% if zh %}工作流{% else %}Workflow{% endif %}</a></li>
+      <li><a href="#validation">{% if zh %}一次真实验证{% else %}One real validation{% endif %}</a></li>
+      <li><a href="#boundary">{% if zh %}结论边界{% else %}Claim boundary{% endif %}</a></li>
+    </ol>
+  </nav>
+  <article class="article">
+    <section class="section-block" id="why">
+      <span class="section-block__index num">01</span>
+      <h2>{% if zh %}一段能跑的脚本，不等于一项站得住脚的分析{% else %}A script that runs is not yet an analysis you can defend{% endif %}</h2>
+      <p>{% if zh %}用 AI 生成 Earth Engine 代码很容易，难的是知道它有没有用错数据集、有没有把尺度搞错、导出的东西能不能被复查。gee-agent-skill 把这些检查做成了流程的一部分：先出计划，再找证据，生成脚本后过验证门，最后才允许在明确的确认下真正运行。{% else %}It is easy to have an AI write Earth Engine code. The hard part is knowing whether it used the right dataset, got the scale wrong, or produced exports someone can check. gee-agent-skill makes those checks part of the workflow: plan first, retrieve evidence, render a script, pass validation gates, and only then run for real with an explicit confirmation.{% endif %}</p>
+    </section>
+
+    <section class="section-block" id="workflow">
+      <span class="section-block__index num">02</span>
+      <h2>{% if zh %}工作流{% else %}The workflow{% endif %}</h2>
+      <div class="schematic" role="img" aria-label="{% if zh %}工作流示意图：request → plan → evidence → render → validate → preflight → export → monitor → trace{% else %}Workflow schematic: request → plan → evidence → render → validate → preflight → export → monitor → trace{% endif %}">
+        <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg">
+          {% assign steps = "request,plan,evidence,render,validate,preflight,export,monitor,trace" | split: "," %}
+          {% assign zh_steps = "需求,计划,证据,渲染,验证,预检,导出,监控,记录" | split: "," %}
+          {% for s in steps %}
+          {% assign col = forloop.index0 %}
+          {% assign bx = col | times: 84 | plus: 4 %}
+          {% assign tx = col | times: 84 | plus: 42 %}
+          {% assign nx = col | times: 84 | plus: 81 %}
+          {% assign ax = col | times: 84 | plus: 87 %}
+          {% if s == 'validate' or s == 'preflight' %}
+          <rect x="{{ bx }}" y="42" width="76" height="44" fill="#1a4336" stroke="#1a4336" stroke-width="1"/>
+          <text x="{{ tx }}" y="69" text-anchor="middle" class="sch-label" fill="#f5faf7">{% if zh %}{{ zh_steps[col] }}{% else %}{{ s }}{% endif %}</text>
+          {% else %}
+          <rect x="{{ bx }}" y="42" width="76" height="44" fill="#edf5f0" stroke="#1a4336" stroke-width="1"/>
+          <text x="{{ tx }}" y="69" text-anchor="middle" class="sch-label">{% if zh %}{{ zh_steps[col] }}{% else %}{{ s }}{% endif %}</text>
+          {% endif %}
+          {% unless forloop.last %}<path d="M{{ nx }} 64 L{{ ax }} 64" stroke="#1a4336" stroke-width="1.2"/>{% endunless %}
+          {% endfor %}
+          <text x="4" y="116" class="sch-mono">{% if zh %}验证与预检是两道闸门：不通过，就不会进入真实执行。{% else %}Validation and preflight are gates: without them, nothing runs live.{% endif %}</text>
+        </svg>
+      </div>
+      <p class="schematic__label">{% if zh %}▲ 工作流示意图。{% else %}▲ Workflow schematic.{% endif %}</p>
+      <ul class="limits">
+        <li>{% if zh %}<strong>计划先行</strong>：把请求变成可编辑的 <code>gee-plan/v0.3</code> YAML，而不是直接吐代码。{% else %}<strong>Plan first</strong>: a request becomes an editable <code>gee-plan/v0.3</code> YAML instead of raw code.{% endif %}</li>
+        <li>{% if zh %}<strong>本地证据库</strong>：数据集、算子、配方和常见失败，都从本地语料里找依据。{% else %}<strong>Local evidence</strong>: dataset, operator, recipe and failure choices are grounded in a local corpus.{% endif %}</li>
+        <li>{% if zh %}<strong>验证门</strong>：检查未解决的上下文、不安全模式、语义不匹配和没有依据的断言。{% else %}<strong>Validation gates</strong>: unresolved context, unsafe patterns, semantic mismatches and unsupported claims are caught before running.{% endif %}</li>
+        <li>{% if zh %}<strong>受控执行</strong>：必须给出项目、通过预检，并显式传入 <code>--confirm-live</code>。{% else %}<strong>Controlled execution</strong>: requires a project, passing preflight and an explicit <code>--confirm-live</code>.{% endif %}</li>
+        <li>{% if zh %}<strong>可审计输出</strong>：脚本、证据、验证结果、任务状态和最终报告一起保留。{% else %}<strong>Auditable outputs</strong>: scripts, evidence, validation results, task state and the final report are kept together.{% endif %}</li>
+      </ul>
+    </section>
+
+    <section class="section-block" id="validation">
+      <span class="section-block__index num">03</span>
+      <h2>{% if zh %}一次真实验证：香港 NDVI 产品一致性对比{% else %}One real validation: Hong Kong NDVI product intercomparison{% endif %}</h2>
+      <p>{% if zh %}v0.3 的验证演示问：一个由工作流生成的 Earth Engine 流程，能否从 HLS 30 m 影像导出 NDVI，按 MODIS 16 天窗口匹配并聚合到 250 m 网格，再与官方 MOD13Q1 产品比较，给出可复查的一致性指标？{% else %}The v0.3 validation demo asks: can a harness-generated Earth Engine workflow derive 30 m NDVI from HLS, match it to MODIS 16-day windows, aggregate it to the 250 m grid, and recover quantitative agreement metrics against the official MOD13Q1 product?{% endif %}</p>
+      <div class="results">
+        <div class="result"><span class="result__value">5,575</span><span class="result__label">{% if zh %}匹配像元{% else %}matched samples{% endif %}</span><span class="result__cond">{% if zh %}2024 全年{% else %}full-year 2024{% endif %}</span></div>
+        <div class="result"><span class="result__value">0.662</span><span class="result__label">{% if zh %}HLS 聚合 NDVI 均值{% else %}mean HLS aggregated NDVI{% endif %}</span><span class="result__cond">{% if zh %}MODIS 均值 0.687{% else %}MODIS mean 0.687{% endif %}</span></div>
+        <div class="result"><span class="result__value">−0.025</span><span class="result__label">{% if zh %}偏差（HLS − MODIS）{% else %}bias (HLS − MODIS){% endif %}</span><span class="result__cond">{% if zh %}MAE 0.073 · RMSE 0.111{% else %}MAE 0.073 · RMSE 0.111{% endif %}</span></div>
+        <div class="result"><span class="result__value">0.870</span><span class="result__label">{% if zh %}Pearson r{% else %}Pearson r{% endif %}</span><span class="result__cond">{% if zh %}Spearman ρ = 0.859{% else %}Spearman ρ = 0.859{% endif %}</span></div>
+      </div>
+      <div class="figure-grid">
+        <figure>
+          <img src="{{ '/images/projects/gee/ndvi-timeseries.png' | relative_url }}" width="1440" height="810" loading="lazy" decoding="async" alt="{% if zh %}2024 年区域平均 NDVI 时间序列：HLS 聚合到 250 m 与 MODIS 对比{% else %}Regional mean NDVI time series for 2024: HLS aggregated to 250 m versus MODIS{% endif %}">
+          <figcaption>{% if zh %}区域平均 NDVI 时间序列（HLS 聚合 vs MODIS）。来自 v0.3 验证输出。{% else %}Regional mean NDVI time series (HLS aggregated vs MODIS). From the v0.3 validation outputs.{% endif %}</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/images/projects/gee/hls-vs-modis-hexbin.png' | relative_url }}" width="1007" height="936" loading="lazy" decoding="async" alt="{% if zh %}HLS 与 MODIS 匹配像元的六边形分箱散点图{% else %}Hexbin scatter of matched HLS and MODIS pixels{% endif %}">
+          <figcaption>{% if zh %}HLS 与 MODIS 匹配像元分布。来自 v0.3 验证输出。{% else %}Matched-pixel distribution of HLS versus MODIS. From the v0.3 validation outputs.{% endif %}</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/images/projects/gee/landcover-metrics.png' | relative_url }}" width="1440" height="864" loading="lazy" decoding="async" alt="{% if zh %}按土地覆盖类型分层的 MAE、RMSE 与偏差{% else %}MAE, RMSE and bias stratified by land cover{% endif %}">
+          <figcaption>{% if zh %}按土地覆盖分层：植被主导区域一致性最好（RMSE 0.082），近岸/水体像元最弱（RMSE 0.193）。{% else %}Stratified by land cover: vegetation-dominated pixels agree best (RMSE 0.082), coastal/water-adjacent pixels weakest (RMSE 0.193).{% endif %}</figcaption>
+        </figure>
+      </div>
+      <p class="note-box">{% if zh %}四个严格质控的 MODIS 窗口没有匹配到任何像元，图中以空缺显示，而不是插值。全年区域栅格导出时，HLS 聚合、差值图和有效计数图曾因内存不足失败，后来改用确定性的 2×2 分块回退方案完成。{% else %}Four strict-QA MODIS windows had zero matched pixels and are shown as gaps rather than interpolated. For full-region raster exports, the HLS aggregated, difference and valid-count products failed with out-of-memory; deterministic 2×2 tiled fallbacks were used instead.{% endif %}</p>
+    </section>
+
+    <section class="section-block" id="boundary">
+      <span class="section-block__index num">04</span>
+      <h2>{% if zh %}结论边界{% else %}Claim boundary{% endif %}</h2>
+      <p>{% if zh %}这次验证评估的是<strong>产品层面的一致性</strong>和<strong>遥感工作流的可靠性</strong>，不是地面真值精度。它不能证明“NDVI 更准”，只能说明工作流能稳定地生成、导出、回读并检查一份可比较的结果。{% else %}This validation evaluates <strong>product-level consistency</strong> and <strong>remote-sensing workflow reliability</strong> — not in-situ ground-truth accuracy. It does not show that NDVI is “more accurate”; it shows that the workflow can reproducibly generate, export, read back and check a comparable result.{% endif %}</p>
+      <ul class="link-list">
+        <li><a href="https://github.com/Fwrog/gee-agent-skill" rel="noopener">{% if zh %}源代码 ↗{% else %}Source code ↗{% endif %}</a></li>
+        <li><a href="https://github.com/Fwrog/gee-agent-skill/blob/main/docs/validation/hk_ndvi_product_intercomparison_v03.md" rel="noopener">{% if zh %}验证报告 ↗{% else %}Validation report ↗{% endif %}</a></li>
+      </ul>
+    </section>
+  </article>
+</section>

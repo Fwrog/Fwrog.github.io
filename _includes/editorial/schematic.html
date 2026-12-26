@@ -1,0 +1,131 @@
+{% assign zh = false %}{% if include.lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% if include.id == 'rgbd' %}
+<div class="schematic" role="img" aria-label="{% if zh %}示意图：三个视角观测同一道裂缝，经目标关联与质量门控融合，在统一度量参考系中得到量测{% else %}Schematic: three views observe the same crack; after target association and quality-gated fusion, a measurement is produced in one metric reference frame{% endif %}">
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="sch-arrow-rgbd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1a4336"/></marker>
+  </defs>
+  <!-- wall with crack target -->
+  <rect x="40" y="34" width="230" height="262" fill="#fbfdfb" stroke="#b8c9bf"/>
+  <path d="M120 80 C 150 110, 132 150, 168 176 C 196 196, 178 226, 206 262" fill="none" stroke="#1d2d26" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="104" y="64" width="118" height="212" fill="none" stroke="#a73920" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="52" y="56" class="sch-label">{% if zh %}目标 A · 裂缝{% else %}Target A · crack{% endif %}</text>
+  <text x="140" y="316" class="sch-mono" text-anchor="middle">x = 0.00 m</text>
+  <!-- marker on wall -->
+  <rect x="210" y="44" width="26" height="26" fill="#1d2d26"/><rect x="216" y="50" width="14" height="14" fill="#f5faf7"/>
+  <text x="246" y="61" class="sch-mono">M1</text>
+  <!-- three camera positions -->
+  <g stroke="#1a4336" fill="none">
+    <path d="M420 92 L350 132 M420 92 L350 76" stroke-width="1.2"/>
+    <path d="M470 186 L350 222 M470 186 L350 172" stroke-width="1.2"/>
+    <path d="M420 280 L350 300 M420 280 L350 262" stroke-width="1.2"/>
+  </g>
+  <g fill="#1a4336">
+    <circle cx="420" cy="92" r="5"/><circle cx="470" cy="186" r="5"/><circle cx="420" cy="280" r="5"/>
+  </g>
+  <text x="432" y="88" class="sch-label">{% if zh %}视角 1{% else %}View 1{% endif %}</text>
+  <text x="482" y="182" class="sch-label">{% if zh %}视角 2{% else %}View 2{% endif %}</text>
+  <text x="432" y="276" class="sch-label">{% if zh %}视角 3{% else %}View 3{% endif %}</text>
+  <!-- association lines from each camera to target -->
+  <g stroke="#a73920" stroke-width="1.1" stroke-dasharray="2 4" opacity="0.75">
+    <path d="M420 92 L214 128"/><path d="M470 186 L214 160"/><path d="M420 280 L214 190"/>
+  </g>
+  <!-- quality gate -->
+  <rect x="500" y="126" width="84" height="66" fill="#edf5f0" stroke="#1a4336" stroke-width="1.2"/>
+  <text x="542" y="154" class="sch-label" text-anchor="middle">{% if zh %}质量门控{% else %}Quality gate{% endif %}</text>
+  <text x="542" y="172" class="sch-mono" text-anchor="middle">pose · seg</text>
+  <path d="M476 160 L500 160" stroke="#1a4336" stroke-width="1.3" marker-end="url(#sch-arrow-rgbd)"/>
+  <!-- shared frame -->
+  <path d="M584 160 L622 160" stroke="#1a4336" stroke-width="1.3" marker-end="url(#sch-arrow-rgbd)"/>
+  <g transform="translate(630,96)">
+    <rect x="0" y="0" width="112" height="132" fill="#fbfdfb" stroke="#1d2d26" stroke-width="1.2"/>
+    <line x1="14" y1="112" x2="98" y2="112" stroke="#1d2d26" stroke-width="1"/>
+    <line x1="14" y1="112" x2="14" y2="20" stroke="#1d2d26" stroke-width="1"/>
+    <path d="M14 112 L56 56" stroke="#a73920" stroke-width="2"/>
+    <circle cx="14" cy="112" r="3" fill="#1d2d26"/>
+    <text x="20" y="128" class="sch-mono">0</text>
+    <text x="86" y="128" class="sch-mono">x</text>
+    <text x="20" y="26" class="sch-mono">y</text>
+    <text x="64" y="74" class="sch-label">{% if zh %}长度{% else %}length{% endif %}</text>
+  </g>
+  <text x="686" y="252" class="sch-label" text-anchor="middle">{% if zh %}统一度量参考系{% else %}one metric frame{% endif %}</text>
+</svg>
+</div>
+{% elsif include.id == 'railway' %}
+<div class="schematic" role="img" aria-label="{% if zh %}示意图：隧道内的双目相机检测小导管，结合深度估计得到三维位置与间距{% else %}Schematic: a stereo camera in a tunnel detects conduits and combines detection with depth to obtain 3D positions and spacing{% endif %}">
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+  <!-- tunnel arch -->
+  <path d="M90 290 L90 160 A 290 150 0 0 1 670 160 L670 290" fill="#edf5f0" stroke="#b8c9bf" stroke-width="1.4"/>
+  <path d="M130 290 L130 170 A 250 120 0 0 1 630 170 L630 290" fill="#fbfdfb" stroke="#b8c9bf" stroke-width="1"/>
+  <!-- conduit dots along the arch -->
+  <g fill="#1d2d26">
+    <circle cx="190" cy="136" r="4"/><circle cx="262" cy="96" r="4"/><circle cx="344" cy="74" r="4"/>
+    <circle cx="432" cy="74" r="4"/><circle cx="514" cy="96" r="4"/><circle cx="584" cy="136" r="4"/>
+  </g>
+  <!-- detection box around conduit 2 -->
+  <rect x="240" y="74" width="46" height="44" fill="none" stroke="#a73920" stroke-width="1.6"/>
+  <text x="263" y="64" class="sch-mono" text-anchor="middle">c₂ (u, v)</text>
+  <!-- spacing bracket -->
+  <path d="M262 148 L344 148 M262 142 L262 154 M344 142 L344 154" stroke="#1a4336" stroke-width="1.1"/>
+  <text x="303" y="166" class="sch-mono" text-anchor="middle">spacing</text>
+  <!-- stereo camera -->
+  <rect x="330" y="262" width="100" height="30" fill="#1d2d26"/>
+  <circle cx="346" cy="277" r="7" fill="#f5faf7"/><circle cx="414" cy="277" r="7" fill="#f5faf7"/>
+  <text x="380" y="316" class="sch-label" text-anchor="middle">{% if zh %}双目相机 · 基线 b{% else %}stereo camera · baseline b{% endif %}</text>
+  <!-- sight rays -->
+  <path d="M346 270 L263 118" stroke="#1a4336" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <path d="M414 270 L263 118" stroke="#a73920" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <!-- depth formula -->
+  <text x="520" y="244" class="sch-mono">z = f · b / d</text>
+  <text x="520" y="262" class="sch-mono">X = (u − c) · z / f</text>
+  <path d="M470 240 L500 240" stroke="#1a4336" stroke-width="1" marker-end="url(#sch-arrow-rgbd)"/>
+  <!-- legend -->
+  <g transform="translate(590,40)">
+    <rect x="0" y="0" width="150" height="56" fill="#fbfdfb" stroke="#b8c9bf"/>
+    <text x="10" y="22" class="sch-label">{% if zh %}检测框 → 深度 → 三维点{% else %}box → depth → 3D point{% endif %}</text>
+    <text x="10" y="42" class="sch-mono">(X, Y, Z)</text>
+  </g>
+</svg>
+</div>
+{% elsif include.id == 'urban' %}
+<div class="schematic" role="img" aria-label="{% if zh %}示意图：四个方向视图经七个编码器投票集成，再计算独特性与空间聚合{% else %}Schematic: four directional views pass through a seven-encoder voting ensemble, then distinctiveness scoring and spatial aggregation{% endif %}">
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+  <!-- panorama strip -->
+  <g>
+    <rect x="30" y="40" width="80" height="110" fill="#e4eee7" stroke="#b8c9bf"/><rect x="110" y="40" width="80" height="110" fill="#edf5f0" stroke="#b8c9bf"/><rect x="190" y="40" width="80" height="110" fill="#e4eee7" stroke="#b8c9bf"/><rect x="270" y="40" width="80" height="110" fill="#edf5f0" stroke="#b8c9bf"/>
+    <path d="M30 132 L50 108 L66 124 L84 96 L110 132 M110 132 L130 112 L146 124 L166 100 L190 132 M190 132 L212 118 L232 126 L252 104 L270 132 M270 132 L292 114 L310 126 L330 102 L350 132" fill="none" stroke="#1a4336" stroke-width="1.1"/>
+    <text x="190" y="168" class="sch-label" text-anchor="middle">{% if zh %}全景图 · 4 个方向视图{% else %}panorama · 4 directional views{% endif %}</text>
+  </g>
+  <!-- encoders: seven small circles in a row, voting into one score -->
+  <g>
+    {% for i in (1..7) %}
+    {% assign ex = i | times: 16 | plus: 378 %}
+    <circle cx="{{ ex }}" cy="64" r="7.5" fill="#c8e7d3" stroke="#1a4336" stroke-width="1"/>
+    {% endfor %}
+    <text x="404" y="98" class="sch-label" text-anchor="middle">{% if zh %}7 个编码器投票{% else %}7 encoders vote{% endif %}</text>
+    <text x="404" y="112" class="sch-mono" text-anchor="middle">{% if zh %}每个视图 · 5,000 次 bootstrap{% else %}per view · 5,000 bootstraps{% endif %}</text>
+  </g>
+  <path d="M354 96 L374 96" stroke="#1a4336" stroke-width="1.2"/>
+  <path d="M436 96 L456 96" stroke="#1a4336" stroke-width="1.2"/>
+  <!-- two outputs -->
+  <rect x="460" y="30" width="120" height="58" fill="#fbfdfb" stroke="#1a4336" stroke-width="1.2"/>
+  <text x="520" y="54" class="sch-label" text-anchor="middle">{% if zh %}美感 · 分歧{% else %}beauty · spread{% endif %}</text>
+  <text x="520" y="74" class="sch-mono" text-anchor="middle">mean ± bootstrap</text>
+  <rect x="460" y="104" width="120" height="58" fill="#fbfdfb" stroke="#a73920" stroke-width="1.2"/>
+  <text x="520" y="128" class="sch-label" text-anchor="middle">{% if zh %}独特性{% else %}distinctiveness{% endif %}</text>
+  <text x="520" y="148" class="sch-mono" text-anchor="middle">kNN · multi-layer</text>
+  <!-- spatial grid -->
+  <g transform="translate(460,196)">
+    <rect x="0" y="0" width="120" height="96" fill="#edf5f0" stroke="#b8c9bf"/>
+    <path d="M0 32 H120 M0 64 H120 M40 0 V96 M80 0 V96" stroke="#b8c9bf" stroke-width="0.8"/>
+    <rect x="40" y="32" width="40" height="32" fill="#a73920" opacity="0.85"/>
+    <rect x="80" y="0" width="40" height="32" fill="#c8e7d3"/>
+    <rect x="0" y="64" width="40" height="32" fill="#c8e7d3"/>
+    <text x="60" y="114" class="sch-label" text-anchor="middle">{% if zh %}空间聚合 → GIS 图层{% else %}spatial aggregation → GIS{% endif %}</text>
+  </g>
+  <path d="M520 162 L520 196" stroke="#1a4336" stroke-width="1.2"/>
+  <path d="M300 190 L420 190 L420 200 L460 200" fill="none" stroke="#b8c9bf" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="30" y="314" class="sch-label">{% if zh %}从图像级预测到空间图层，中间不丢掉“分歧”这个信号。{% else %}From image-level predictions to spatial layers, keeping the disagreement signal in the loop.{% endif %}</text>
+</svg>
+</div>
+{% endif %}

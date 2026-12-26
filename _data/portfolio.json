@@ -1,217 +1,76 @@
 {
   "en": {
-    "role": "Remote sensing · Multimodal vision · Spatial understanding",
-    "headline": "Seeing beyond<br>the image.",
-    "intro": "My interests are in remote sensing, computer vision and multimodal perception. I work on multi-view RGB-D defect measurement and urban street-view analysis, and build geospatial tools.",
-    "question": "Remote sensing & computer vision · The Hong Kong Polytechnic University",
-    "cv": "Download CV",
-    "work": "Explore my work",
-    "contact": "Contact me",
     "journey": "🧭 Journey",
-    "journey_intro": "Hefei (2003–2021) → Chengdu (2021–2025) → Hong Kong (2025–2027)",
     "map_hint": "Hefei → Chengdu → Hong Kong",
     "places": [
       {
         "id": "hefei",
         "name": "Hefei",
-        "period": "2003–2021",
-        "institution": "",
-        "title": "",
-        "text": "Early years and schooling",
-        "link": "",
-        "cta": ""
+        "period": "2003–2021"
       },
       {
         "id": "chengdu",
         "name": "Chengdu",
-        "period": "2021–2025",
-        "institution": "Southwest Jiaotong University",
-        "title": "Learning to measure from images",
-        "text": "B.Eng., Remote Sensing Science and Technology",
-        "link": "#project-gpp",
-        "cta": "Explore the remote-sensing work"
+        "period": "2021–2025"
       },
       {
         "id": "hongkong",
         "name": "Hong Kong",
-        "period": "2025–2027",
-        "institution": "The Hong Kong Polytechnic University",
-        "title": "From detection to spatial understanding",
-        "text": "M.Sc., Urban Informatics and Smart Cities · expected January 2027",
-        "link": "#project-rgbd",
-        "cta": "Explore current research"
+        "period": "2025–2027"
       }
     ],
     "map_fallback": "Hefei (2003–2021) → Chengdu (2021–2025) → Hong Kong (2025–2027)",
-    "research_title": "Research Experience",
-    "research_intro": "Connecting visual recognition with spatial information, from individual structures to entire cities.",
-    "labels": [
-      "Why",
-      "How",
-      "Results"
-    ],
     "research": [
       {
         "id": "rgbd",
-        "title": "Multi-view RGB-D defect measurement",
         "meta": "2025–present · Research Assistant · PolyU",
         "subtitle": "Multi-view RGB-D perception · Supervisor: <a href=\"https://www.polyu.edu.hk/cee/people/academic-staff/dr-rongpan-hu/?sc_lang=en\">Dr. Rongpan Hu</a>",
         "q": "Investigate how image-based detections can become consistent physical measurements of concrete cracks and spalling, despite changes in viewpoint and visibility.",
         "method": "Developed a target-level RGB-D pipeline combining semantic segmentation, marker-based pose estimation, cross-view target association and quality-gated fusion in a shared metric reference frame.",
-        "result": "On six crack targets, achieved MAE of 2.17 mm for length and 0.22 mm for mean width; on two spalling targets, MARE was 2.90% for area and 3.21% for mean depth. Manuscript in preparation.",
-        "tags": "RGB-D / 3D vision / Infrastructure inspection",
-        "next": "Research question I want to pursue: how should a sensing system choose the next view to reduce measurement uncertainty?",
-        "steps": [
-          "Observe",
-          "Associate",
-          "Fuse",
-          "Measure"
-        ],
-        "metric": "RGB-D",
-        "metric_label": "multiple views · one metric frame"
+        "result": "On six crack targets, achieved MAE of 2.17 mm for length and 0.22 mm for mean width; on two spalling targets, MARE was 2.90% for area and 3.21% for mean depth. Manuscript in preparation."
       },
       {
         "id": "railway",
-        "title": "Tunnel conduit detection and localisation",
         "meta": "2023–2024 · Student project leader · SWJTU",
         "subtitle": "Advanced support conduit detection · Advisor: <a href=\"https://faculty.swjtu.edu.cn/chenmin/zh_CN/index.htm\">Prof. Min Chen</a>",
         "q": "Led a student research project on detecting and locating advance-support conduits, helping turn tunnel inspections into quantitative records of conduit presence, position and spacing.",
         "method": "Built a dataset of 6,000+ field images and trained YOLO detectors; combined stereo-camera calibration with SGBM depth estimation to link detections to 3D locations.",
-        "result": "Achieved preliminary AP@0.5 ≈ 0.80 and developed an integrated detection–depth localisation prototype, with further exploration of model pruning and ONNX deployment.",
-        "tags": "Detection / Stereo geometry / Engineering prototype",
-        "next": "What this led me to ask: how can visual recognition become reliable geometric measurement?",
-        "steps": [
-          "Field images",
-          "Detection",
-          "Stereo depth",
-          "3D localisation"
-        ],
-        "metric": "6,000+",
-        "metric_label": "field images"
+        "result": "Achieved preliminary AP@0.5 ≈ 0.80 and developed an integrated detection–depth localisation prototype, with further exploration of model pruning and ONNX deployment."
       },
       {
         "id": "urban",
-        "title": "Beauty and distinctiveness in Hong Kong street views",
         "meta": "2026–present · M.Sc. Research Project · <a href=\"https://www.geo-gift-lab.com/\">GIFT Lab</a>",
         "subtitle": "Hong Kong street-view analysis · Advisor: <a href=\"https://www.geo-gift-lab.com/people\">Prof. Xiao Li</a>",
         "q": "Study Hong Kong street scenes that combine perceived beauty with visual distinctiveness, accounting for disagreement that average aesthetic scores can hide.",
         "method": "Implemented a seven-encoder voting ensemble, 5,000-replicate bootstrap analysis and multi-layer kNN distinctiveness scoring, linking image-level predictions to spatial aggregation and GIS exports.",
-        "result": "Completed inference on 56,530 panoramas (226,120 directional views), identifying 435 view-level beauty–distinctiveness candidates for subsequent spatial analysis.",
-        "tags": "Computer vision / Urban perception / GIS",
-        "next": "Research question I want to pursue: how can spatial context and disagreement improve interpretation of visual predictions?",
-        "steps": [
-          "Street views",
-          "Ensemble",
-          "Distinctiveness",
-          "Spatial analysis"
-        ],
-        "metric": "56,530",
-        "metric_label": "Hong Kong panoramas"
+        "result": "Completed inference on 56,530 panoramas (226,120 directional views), identifying 435 view-level beauty–distinctiveness candidates for subsequent spatial analysis."
       }
     ],
-    "earlier": "Other work",
-    "earlier_intro": "Earlier projects explain how my methods developed. Adjacent medical-image work adds experience in evaluation across datasets.",
     "other": [
       {
         "id": "nerf",
-        "title": "Reconstructing historic buildings with NeRF",
-        "meta": "2024 · Student Research Training Program · <a href=\"https://faculty.swjtu.edu.cn/liuguoxiang\">Prof. Guoxiang Liu</a>",
-        "text": "Explored NeRF reconstruction using UAV and ground imagery of Wenshu Monastery.",
-        "q": "Participated in a student research project exploring the digitisation of historic buildings from multi-view photographs.",
-        "method": "Worked with UAV and ground imagery collected at Wenshu Monastery in Chengdu.",
-        "result": "Applied neural radiance fields (NeRF) to explore reconstruction of the site from these complementary viewpoints."
+        "meta": "2024 · Student Research Training Program · <a href=\"https://faculty.swjtu.edu.cn/liuguoxiang\">Prof. Guoxiang Liu</a>"
       },
       {
         "id": "gpp",
-        "title": "Fine-resolution GPP estimation for Chengdu",
-        "meta": "2024–2025 · Undergraduate thesis · <a href=\"https://faculty.swjtu.edu.cn/wuxiaodan/zh_CN/index/837397/list/index.htm\">Prof. Xiaodan Wu</a>",
-        "text": "Estimated GPP in Chengdu using HLS, FLUXNET and vegetation-specific SVM models.",
-        "q": "Estimated gross primary productivity (GPP) at finer spatial resolution for local ecological analysis as part of my undergraduate thesis.",
-        "method": "Integrated HLS v2.0 imagery and FLUXNET observations in GEE, Python and MATLAB; built vegetation-specific SVM models and matched pixels to the corresponding models for estimation.",
-        "result": "Generated a fine-resolution GPP map for the Chengdu region, providing a basis for ecological studies and subsequent comparisons with coarser satellite products such as MODIS."
+        "meta": "2024–2025 · Undergraduate thesis · <a href=\"https://faculty.swjtu.edu.cn/wuxiaodan/zh_CN/index/837397/list/index.htm\">Prof. Xiaodan Wu</a>"
       },
       {
         "id": "medical",
-        "title": "Medical-image analysis across datasets",
-        "meta": "2024–present · Computational implementation lead",
-        "text": "Worked on oral-image model evaluation and an assessment and follow-up research platform.",
-        "q": "Lead the computational implementation of oral-image analysis, working on variation across datasets and the connection between image assessment and longitudinal follow-up.",
-        "method": "Validation-selected models achieved test Macro-F1 of 0.921 internally (n=665), 0.885 on OMD (n=173) and 0.937 on OralTriD (n=80).",
-        "result": "Developed a web research platform bringing oral-image assessment and follow-up information into one workflow. Manuscript in preparation."
+        "meta": "2024–present · Computational implementation lead"
       }
     ],
     "build_title": "Projects",
-    "build_intro": "Two public projects show how I turn spatial methods into usable applications and research workflows.",
-    "film_title": "🎬 HKFilmMap",
-    "film_meta": "PolyU LSGI541 · Android coursework · Web update",
-    "film_q": "Built HKFilmMap for PolyU LSGI541 coursework, bringing Hong Kong film locations into a map people can use to explore the city.",
-    "film_method": "Developed the Android map, Room/SQLite catalogue and half-day route planner, then extended it with a bilingual Web atlas, editable itineraries and personal place notes.",
-    "film_result": "Organised 68 films, 97 places and 142 scene records, including 85 records with usable coordinates; the atlas, course report and source code are available below.",
-    "film_caption": "HKFilmMap · Web atlas",
-    "skill_title": "gee-agent-skill",
-    "skill_meta": "Public example · gee-agent-skill",
-    "skill_q": "Built gee-agent-skill to support AI-assisted geospatial analysis with reusable Google Earth Engine workflows.",
-    "skill_method": "Connected source-grounded analysis planning, GEE script generation, validation and execution checks, keeping run records alongside the analysis.",
-    "skill_result": "Released NDVI examples, a Python CLI and an HLS/MODIS product-consistency report as worked examples of the workflow.",
-    "skill_caption": "Plan → evidence → validation → controlled execution → trace.",
-    "repo": "Source code",
-    "demo": "Watch demo",
-    "report": "Validation report",
-    "documentation": "Project details",
-    "workshop_title": "An exchange beyond my home campus",
     "workshop_text": "Joined a seven-day workshop on historic urban space computing and modelling at HIT, Harbin.",
     "workshop_caption": "HIT computational city science workshop, 2026. Group photograph supplied from the event.",
     "publications": "Publications",
-    "published": "Published",
     "preparation": "In preparation",
-    "status_note": "Ongoing manuscripts are listed separately from published articles. Authorship on ongoing work remains subject to confirmation.",
-    "education": "Education & practical experience",
     "poly": "M.Sc., Urban Informatics and Smart Cities · Sep 2025–Jan 2027 (expected) · GPA 3.89/4.30",
     "swjtu": "B.Eng., Remote Sensing Science and Technology · Sep 2021–Jun 2025 · Average 84.44/100",
-    "practice": "Engineering survey training: total station, RTK, CP III processing and C# coordinate/database tools. Data-collection internship on Zhengzhou Metro Line 8.",
     "awards": "🥉 “都是粗心惹得错” · Third Prize, Primary School Mathematics Diary Competition · Shushan District · 2013",
-    "methods": "Working methods",
-    "methods_text": "Remote sensing & GIS: GEE, HLS, FLUXNET, spatial processing. Vision: OpenCV, RGB-D calibration, YOLO, NeRF. Research software: Python, MATLAB, C/C++, C#, Java/Android, Git, LaTeX and Markdown.",
-    "additional_tools": "I also enjoy building small tools for everyday research: camera calibration, cartography and project planning.",
-    "closing": "Let’s talk vision & space.",
-    "closing_text": "I’m looking to pursue doctoral research in multimodal learning, reliable spatial perception and active observation. I’d be happy to discuss research and collaboration.",
-    "footer": "Yikai Wu · Hong Kong · Remote sensing & computer vision",
-    "future_label": "Questions I want to explore next",
-    "future_title": "Richer observations.<br>More capable perception.",
-    "future_intro": "A progression from my current engineering experience toward method questions in multimodal learning, reliable perception and embodied intelligence.",
-    "training": "Training",
-    "training_text": "RGB + real depth → identify and transfer useful geometric knowledge",
-    "deployment": "Deployment",
-    "deployment_text": "RGB only → lightweight segmentation",
-    "future": [
-      {
-        "when": "Near term",
-        "title": "Useful cross-modal knowledge transfer",
-        "text": "Where does depth improve segmentation, and how can an RGB model retain that useful information? I plan to study depth-assisted training with RGB-only deployment."
-      },
-      {
-        "when": "During the PhD",
-        "title": "Reliable perception across scenes",
-        "text": "Which representations remain useful when scenes, scales or sensor conditions change? Cross-scene transfer or data-efficient fine-structure learning would be a focused next step."
-      },
-      {
-        "when": "Longer term",
-        "title": "Active observation & autonomous understanding",
-        "text": "Where should a system look next, from which viewpoint, and when has it observed enough? This is my intended connection to autonomous mapping and embodied intelligence."
-      }
-    ],
     "news_title": "News",
     "news_photo": "Workshop photograph",
     "news_film": "Completed a film-location mapping project for coursework.",
-    "nav_journey": "🧭 Journey",
-    "nav_research": "Research",
-    "nav_future": "Research directions",
-    "nav_build": "🛠️ Projects & tools",
-    "nav_publications": "Publications",
-    "nav_news": "🌱 News",
-    "bio": "Hi, I’m Yikai 👋",
-    "bio_text": "M.Sc. student in Urban Informatics and Smart Cities at The Hong Kong Polytechnic University. Previously, I studied Remote Sensing Science and Technology at Southwest Jiaotong University.",
-    "detail": "Methods & results",
     "profile_role": "M.Sc. student · Hong Kong",
     "about_title": "About Me",
     "education_title": "Education",
@@ -243,224 +102,81 @@
     ],
     "wechat_note": "Scan to connect on WeChat. Please include your name and a short introduction.",
     "close": "Close",
-    "film_web": "Open Web atlas",
-    "film_report": "Course report",
     "debate_title": "Geosciences Debate Team",
     "debate_caption": "My first Christmas with the Geosciences debate team 🎄"
   },
   "zh": {
-    "role": "遥感 · 多模态视觉 · 空间理解",
-    "headline": "从视觉感知，<br>到空间理解。",
-    "intro": "主要关注遥感、计算机视觉与多模态感知。目前在做多视角 RGB-D 缺陷量测和城市街景分析，也写一些地理空间工具。",
-    "question": "遥感与计算机视觉研究 · 香港理工大学",
-    "cv": "下载英文 CV",
-    "work": "查看研究与项目",
-    "contact": "联系我",
     "journey": "🧭 经历",
-    "journey_intro": "合肥（2003–2021）→ 成都（2021–2025）→ 香港（2025–2027）",
     "map_hint": "合肥 → 成都 → 香港",
     "places": [
       {
         "id": "hefei",
         "name": "合肥",
-        "period": "2003–2021",
-        "institution": "",
-        "title": "",
-        "text": "成长与求学",
-        "link": "",
-        "cta": ""
+        "period": "2003–2021"
       },
       {
         "id": "chengdu",
         "name": "成都",
-        "period": "2021–2025",
-        "institution": "西南交通大学",
-        "title": "学习从图像中获取空间信息",
-        "text": "遥感科学与技术 · 工学学士",
-        "link": "#project-gpp",
-        "cta": "查看遥感研究"
+        "period": "2021–2025"
       },
       {
         "id": "hongkong",
         "name": "香港",
-        "period": "2025–2027",
-        "institution": "香港理工大学",
-        "title": "从检测走向空间理解",
-        "text": "城市信息学与智慧城市 · 硕士在读，预计 2027 年 1 月毕业",
-        "link": "#project-rgbd",
-        "cta": "查看当前研究"
+        "period": "2025–2027"
       }
     ],
     "map_fallback": "合肥（2003–2021）→ 成都（2021–2025）→ 香港（2025–2027）",
-    "research_title": "研究经历",
-    "research_intro": "从近景量测到城市尺度，连接视觉识别与空间信息。",
-    "labels": [
-      "为什么",
-      "怎么做",
-      "结果"
-    ],
     "research": [
       {
         "id": "rgbd",
-        "title": "多视角 RGB-D 缺陷量测",
         "meta": "2025—至今 · 研究助理 · 香港理工大学",
         "subtitle": "多视角 RGB-D 感知 · 导师：<a href=\"https://www.polyu.edu.hk/cee/people/academic-staff/dr-rongpan-hu/?sc_lang=en\">Dr. Rongpan Hu</a>",
         "q": "围绕混凝土裂缝与剥落的物理量测，研究如何在视角和可见性变化的情况下，将图像检测转化为一致的尺寸信息。",
         "method": "开发目标级 RGB-D 流程，结合语义分割、标记物位姿估计、跨视角目标关联和质量门控融合，在统一度量参考系中整合多次观测。",
-        "result": "在 6 个裂缝目标上，长度与平均宽度 MAE 分别为 2.17 mm 和 0.22 mm；在 2 个剥落目标上，面积与平均深度 MARE 分别为 2.90% 和 3.21%。论文准备中。",
-        "tags": "RGB-D / 三维视觉 / 基础设施检测",
-        "next": "希望进一步研究：感知系统如何选择下一观测视角，以降低量测不确定性？",
-        "steps": [
-          "观测",
-          "目标关联",
-          "多视角融合",
-          "物理量测"
-        ],
-        "metric": "RGB-D",
-        "metric_label": "多视角 · 几何 · 量测"
+        "result": "在 6 个裂缝目标上，长度与平均宽度 MAE 分别为 2.17 mm 和 0.22 mm；在 2 个剥落目标上，面积与平均深度 MARE 分别为 2.90% 和 3.21%。论文准备中。"
       },
       {
         "id": "railway",
-        "title": "隧道小导管检测与定位",
         "meta": "2023—2024 · 大学生科研训练项目负责人 · 西南交通大学",
         "subtitle": "超前小导管识别 · 导师：<a href=\"https://faculty.swjtu.edu.cn/chenmin/zh_CN/index.htm\">Prof. Min Chen</a>",
         "q": "负责隧道超前支护小导管识别科研训练项目，围绕导管是否存在、位置及间距等现场检查需求，探索可量化的检测与定位方法。",
         "method": "带领构建包含 6,000 余幅现场图像的数据集并训练 YOLO 检测器，结合双目相机标定与 SGBM 深度估计，将图像检测关联到三维位置。",
-        "result": "取得初步 AP@0.5 ≈ 0.80，完成检测与深度定位原型，并进一步探索模型剪枝和 ONNX 部署。",
-        "tags": "目标检测 / 双目几何 / 工程原型",
-        "next": "由此形成的问题：视觉识别如何进一步转化为可靠的几何量测？",
-        "steps": [
-          "现场图像",
-          "目标检测",
-          "双目深度",
-          "三维定位"
-        ],
-        "metric": "6,000+",
-        "metric_label": "现场图像"
+        "result": "取得初步 AP@0.5 ≈ 0.80，完成检测与深度定位原型，并进一步探索模型剪枝和 ONNX 部署。"
       },
       {
         "id": "urban",
-        "title": "香港街景美感与独特性",
         "meta": "2026—至今 · 硕士研究项目 · <a href=\"https://www.geo-gift-lab.com/\">GIFT Lab</a>",
         "subtitle": "香港街景分析 · 导师：<a href=\"https://www.geo-gift-lab.com/people\">Prof. Xiao Li</a>",
         "q": "研究兼具美感与视觉独特性的香港街景，关注平均审美分数可能掩盖的评价分歧。",
         "method": "实现七编码器投票集成、5,000 次 bootstrap 分析和多层 kNN 独特性评分，将图像级预测与空间聚合、GIS 导出相连接。",
-        "result": "完成 56,530 幅全景图（226,120 个方向视图）的推理，筛选出 435 个美感与独特性视图级候选，用于后续空间分析。",
-        "tags": "计算机视觉 / 城市感知 / GIS",
-        "next": "希望进一步研究：空间语境与评价分歧，如何帮助解释视觉模型的预测？",
-        "steps": [
-          "街景观测",
-          "模型集成",
-          "独特性分析",
-          "空间解释"
-        ],
-        "metric": "56,530",
-        "metric_label": "香港街景全景图"
+        "result": "完成 56,530 幅全景图（226,120 个方向视图）的推理，筛选出 435 个美感与独特性视图级候选，用于后续空间分析。"
       }
     ],
-    "earlier": "其他工作",
-    "earlier_intro": "早期项目说明我的方法如何积累；医学图像工作则补充了跨数据集评估的经验。",
     "other": [
       {
         "id": "nerf",
-        "title": "用 NeRF 重建历史建筑",
-        "meta": "2024 · 大学生科研训练项目 · 导师：<a href=\"https://faculty.swjtu.edu.cn/liuguoxiang\">Prof. Guoxiang Liu</a>",
-        "text": "使用文殊院的无人机与地面影像，探索历史建筑的 NeRF 重建。",
-        "q": "参与历史建筑数字化科研训练项目，探索利用多视角照片记录和重建建筑。",
-        "method": "以成都文殊院为研究对象，使用现场采集的无人机与地面影像。",
-        "result": "应用神经辐射场（NeRF），探索结合空中与地面视角的历史建筑重建。"
+        "meta": "2024 · 大学生科研训练项目 · 导师：<a href=\"https://faculty.swjtu.edu.cn/liuguoxiang\">Prof. Guoxiang Liu</a>"
       },
       {
         "id": "gpp",
-        "title": "成都地区精细尺度 GPP 估算",
-        "meta": "2024—2025 · 本科毕业论文 · 导师：<a href=\"https://faculty.swjtu.edu.cn/wuxiaodan/zh_CN/index/837397/list/index.htm\">Prof. Xiaodan Wu</a>",
-        "text": "基于 HLS 与 FLUXNET 数据，使用植被类型对应的 SVM 模型估算成都地区 GPP。",
-        "q": "本科毕业论文围绕成都地区植被总初级生产力（GPP）展开，开展面向局地生态分析的精细尺度估算。",
-        "method": "整合 HLS v2.0 影像和 FLUXNET 观测，在 GEE、Python 与 MATLAB 中建立植被类型对应的 SVM 模型库，并将像元匹配到相应模型进行估算。",
-        "result": "生成成都地区精细尺度 GPP 地图，为生态研究及后续与 MODIS 等较粗分辨率卫星产品的比较提供基础。"
+        "meta": "2024—2025 · 本科毕业论文 · 导师：<a href=\"https://faculty.swjtu.edu.cn/wuxiaodan/zh_CN/index/837397/list/index.htm\">Prof. Xiaodan Wu</a>"
       },
       {
         "id": "medical",
-        "title": "跨数据集的医学图像分析",
-        "meta": "2024—至今 · 计算实现负责人",
-        "text": "参与口腔图像模型评估与随访研究平台的计算实现。",
-        "q": "负责口腔图像分析的计算实现，关注不同数据集间的差异，以及图像评估与长期随访之间的衔接。",
-        "method": "经验证集选择的模型在测试集上取得 Macro-F1：内部数据集 0.921（n=665）、OMD 0.885（n=173）、OralTriD 0.937（n=80）。",
-        "result": "开发研究用 Web 平台，将口腔图像评估与随访信息整合到同一工作流程中。论文准备中。"
+        "meta": "2024—至今 · 计算实现负责人"
       }
     ],
     "build_title": "项目",
-    "build_intro": "两个公开项目，展示空间方法如何落到城市应用和可复现的研究工作流。",
-    "film_title": "🎬 HKFilmMap",
-    "film_meta": "理大 LSGI541 · Android 课程项目 · Web 更新",
-    "film_q": "在香港理工大学 LSGI541 课程中开发 HKFilmMap，将香港电影取景地整理成可用于城市探索的地图应用。",
-    "film_method": "完成 Android 地图、Room/SQLite 目录和半日行程规划，随后扩展为双语 Web 地图，加入可编辑行程和个人地点笔记。",
-    "film_result": "整理 68 部电影、97 个地点和 142 条场景记录，其中 85 条含可用坐标；下方提供在线地图、课程报告与源代码。",
-    "film_caption": "HKFilmMap · Web 电影地图",
-    "skill_title": "gee-agent-skill",
-    "skill_meta": "公开实例 · gee-agent-skill",
-    "skill_q": "开发 gee-agent-skill，将 Google Earth Engine 地理空间分析整理为可复用的 AI 辅助工作流程。",
-    "skill_method": "串联有来源依据的分析计划、GEE 脚本生成、验证和执行检查，并保留与分析对应的运行记录。",
-    "skill_result": "提供 NDVI 示例、Python 命令行工具及 HLS/MODIS 产品一致性对比报告，展示工作流的具体使用过程。",
-    "skill_caption": "计划 → 证据 → 验证 → 受控执行 → 运行记录。",
-    "repo": "查看代码",
-    "demo": "观看演示",
-    "report": "验证报告",
-    "documentation": "项目说明",
-    "workshop_title": "走出本校的一段学术交流",
     "workshop_text": "参加了哈尔滨工业大学为期七天的“城市历史空间计算与建模研习营”。",
     "workshop_caption": "2026 年哈工大计算城市科学研习营活动合影。照片来自本次活动。",
     "publications": "论文",
-    "published": "已发表",
     "preparation": "准备中",
-    "status_note": "在研稿件与已发表论文分别列出；进行中工作的作者安排仍以最终确认为准。",
-    "education": "教育与实践经历",
     "poly": "城市信息学与智慧城市硕士 · 2025.09—2027.01（预计）· GPA 3.89/4.30",
     "swjtu": "遥感科学与技术工学学士 · 2021.09—2025.06 · 平均分 84.44/100",
-    "practice": "工程测量实习：全站仪、RTK、CP III 处理及 C# 坐标／数据库工具。郑州地铁 8 号线项目数据采集实习。",
     "awards": "🥉 《都是粗心惹得错》 · 蜀山区小学生数学日记比赛三等奖 · 蜀山区 · 2013",
-    "methods": "常用方法与工具",
-    "methods_text": "遥感与 GIS：GEE、HLS、FLUXNET、空间处理。视觉：OpenCV、RGB-D 标定、YOLO、NeRF。研究软件：Python、MATLAB、C/C++、C#、Java/Android、Git、LaTeX 和 Markdown。",
-    "additional_tools": "也喜欢将日常研究需求做成小工具：相机标定、地图制图和研究进度管理。",
-    "closing": "一起聊聊视觉与空间。",
-    "closing_text": "期待在博士阶段继续探索多模态学习、可靠空间感知与主动观测。欢迎就相关研究与合作交流。",
-    "footer": "吴艺楷 Yikai Wu · 香港 · 遥感与计算机视觉",
-    "future_label": "下一步的研究问题",
-    "future_title": "让丰富的观测，成为更有效的感知。",
-    "future_intro": "从已有工程实践中提炼方法问题，逐步连接跨模态学习、跨场景感知与具身智能。",
-    "training": "训练阶段",
-    "training_text": "RGB＋真实深度 → 识别并迁移有效几何知识",
-    "deployment": "部署阶段",
-    "deployment_text": "仅 RGB → 轻量化分割",
-    "future": [
-      {
-        "when": "近期",
-        "title": "有效的跨模态知识迁移",
-        "text": "深度在哪些区域真正改善分割？RGB 模型如何保留这些有用信息？以真实深度辅助训练、仅依赖 RGB 部署作为下一步研究切入点。"
-      },
-      {
-        "when": "博士阶段",
-        "title": "跨场景的可靠空间感知",
-        "text": "当场景、尺度或传感器条件变化时，哪些表示仍然有效？结合实际资源，选择跨场景迁移或数据高效的精细结构学习深入研究。"
-      },
-      {
-        "when": "更长期",
-        "title": "主动观测与自主空间理解",
-        "text": "系统应该继续观察哪里、采用什么视角，以及何时已经获得足够信息？让感知结果影响下一次观测，逐步连接自主建图与具身智能。"
-      }
-    ],
     "news_title": "近况",
     "news_photo": "展开活动合影",
     "news_film": "完成电影取景地地图课程项目。",
-    "nav_journey": "🧭 经历地图",
-    "nav_research": "研究工作",
-    "nav_future": "未来方向",
-    "nav_build": "🛠️ 项目与工具",
-    "nav_publications": "论文",
-    "nav_news": "🌱 近况",
-    "bio": "你好，我是吴艺楷 👋",
-    "bio_text": "香港理工大学城市信息学与智慧城市硕士生，本科就读于西南交通大学遥感科学与技术专业。",
-    "detail": "方法与结果",
     "profile_role": "硕士在读 · 香港",
     "about_title": "关于我",
     "education_title": "教育经历",
@@ -492,8 +208,6 @@
     ],
     "wechat_note": "扫码添加微信，欢迎备注姓名与来意。",
     "close": "关闭",
-    "film_web": "打开 Web 地图",
-    "film_report": "课程报告",
     "debate_title": "地学学院辩论队",
     "debate_caption": "我在地学学院辩论队的第一次圣诞节 🎄"
   }

@@ -1,0 +1,121 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign a = site.data.site.about[lang] %}
+{% assign p = site.data.site.profile %}
+{% assign t = site.data.site.home[lang] %}
+{% assign pubs = site.data.site.publications %}
+
+<div class="wrap page-head">
+  <div>
+    <p class="kicker"><a href="{{ base | append: '/' | relative_url }}">{% if zh %}首页{% else %}Home{% endif %}</a> · {% if zh %}关于{% else %}About{% endif %}</p>
+    <h1 class="page-head__title">{{ a.title }}</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{{ a.dek }}</p>
+  </div>
+  <div class="page-head__meta">
+    <p>{% if zh %}{{ p.role_zh }}{% else %}{{ p.role_en }}{% endif %}</p>
+    <p><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+  </div>
+</div>
+
+<section class="wrap about-grid">
+  <div class="bio">
+    {% for para in a.bio %}<p{% if forloop.first %} class="lead"{% endif %}>{{ para }}</p>{% endfor %}
+    <p class="hero__links">
+      <a href="mailto:{{ p.email }}">{% if zh %}邮件{% else %}Email{% endif %}</a>
+      <a href="{{ p.github }}" rel="me">GitHub</a>
+      <a href="{{ p.orcid }}" rel="me">ORCID</a>
+      <a href="{{ p.researchgate }}" rel="me">ResearchGate</a>
+      <a href="{{ p.cv | relative_url }}">{% if zh %}英文 CV{% else %}CV (PDF){% endif %}</a>
+    </p>
+  </div>
+  <figure class="about-grid__portrait">
+    <img src="{{ p.portrait | relative_url }}" width="{{ p.portrait_w }}" height="{{ p.portrait_h }}" loading="lazy" decoding="async" alt="{% if zh %}吴艺楷的肖像照{% else %}Portrait of Yikai Wu{% endif %}">
+    <figcaption>{% if zh %}吴艺楷 · 香港，2025{% else %}Yikai Wu · Hong Kong, 2025{% endif %}</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="education" aria-labelledby="edu-h">
+  <header class="section-head">
+    <h2 id="edu-h">{{ a.education_title }}</h2>
+  </header>
+  {% for ed in a.education %}
+  <div class="row">
+    <div class="row__rail"><p class="rail-strong num">{{ ed.when }}</p></div>
+    <div class="row__body">
+      <h3 class="row__title">{% if ed.url %}<a href="{{ ed.url }}" rel="noopener">{{ ed.school }}</a>{% else %}{{ ed.school }}{% endif %}</h3>
+      <p class="row__note">{% if zh %}{{ ed.degree_zh }}{% else %}{{ ed.degree_en }}{% endif %}</p>
+      <p class="row__note">{% if zh %}{{ ed.note_zh }}{% else %}{{ ed.note_en }}{% endif %}</p>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="row" id="practice">
+    <div class="row__rail"><p class="rail-strong">{{ a.practice_title }}</p></div>
+    <div class="row__body"><p>{{ a.practice }}</p></div>
+  </div>
+  <div class="row" id="skills">
+    <div class="row__rail"><p class="rail-strong">{{ a.skills_title }}</p></div>
+    <div class="row__body">
+      <ul class="row__facts row__facts--stack">
+        {% for s in a.skills %}
+        <li><span class="k">{% if zh %}{{ s.k_zh }}{% else %}{{ s.k_en }}{% endif %}</span><span>{{ s.v }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="row" id="service">
+    <div class="row__rail"><p class="rail-strong">{{ a.service_title }}</p></div>
+    <div class="row__body"><p>{{ a.service }}</p></div>
+  </div>
+  <div class="row" id="awards">
+    <div class="row__rail"><p class="rail-strong">{{ a.awards_title }}</p></div>
+    <div class="row__body">
+      <p>{{ a.awards }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="publications" aria-labelledby="pub-h">
+  <header class="section-head">
+    <h2 id="pub-h">{{ t.pub_title }}</h2>
+    <p>{{ t.pub_sub }}</p>
+  </header>
+  {% for pub in pubs.published %}
+  <div class="pub">
+    <div class="pub__rail">{{ t.pub_published }} · 01</div>
+    <div class="pub__body">
+      <p class="pub__title">{{ pub.title }}</p>
+      <p class="pub__authors">{{ pub.authors }}</p>
+      <p class="pub__venue"><em>{{ pub.venue }}</em>{% if zh %} · {{ pub.note_zh }}{% else %} · {{ pub.note_en }}{% endif %} · <a href="{{ pub.doi }}" rel="noopener">{{ pub.doi_label }} ↗</a></p>
+    </div>
+  </div>
+  {% endfor %}
+  <details class="pub-group" open>
+    <summary>{{ t.pub_prep }} · {{ pubs.preparation | size }}</summary>
+    {% for pub in pubs.preparation %}
+    <div class="pub">
+      <div class="pub__rail num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</div>
+      <div class="pub__body">
+        <p class="pub__title">{{ pub.title }}</p>
+        <p class="pub__venue">{% if zh %}{{ pub.note_zh }}{% else %}{{ pub.note_en }}{% endif %}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </details>
+  <p class="note-box">{{ t.pub_note }}</p>
+</section>
+
+<section class="wrap" id="contact" aria-labelledby="contact-h">
+  <header class="section-head">
+    <h2 id="contact-h">{{ a.contact_title }}</h2>
+  </header>
+  <div class="row row--last">
+    <div class="row__rail"><p class="rail-strong">Email</p></div>
+    <div class="row__body">
+      <p>{{ a.contact }}</p>
+      <p><a class="link-arrow" href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+    </div>
+  </div>
+</section>

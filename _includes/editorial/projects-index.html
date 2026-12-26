@@ -1,0 +1,39 @@
+{% assign lang = include.lang | default: 'en' %}
+{% assign zh = false %}{% if lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign base = '' %}{% if zh %}{% assign base = '/zh' %}{% endif %}
+{% assign projects = site.data.site.projects %}
+<div class="wrap page-head">
+  <div>
+    <p class="kicker">{% if zh %}项目{% else %}Projects{% endif %} · 2025 – {% if zh %}至今{% else %}present{% endif %}</p>
+    <h1 class="page-head__title">{% if zh %}把空间方法做成<br> 别人也能用的东西{% else %}Turning spatial methods into<br> things other people can use{% endif %}</h1>
+  </div>
+  <div>
+    <p class="page-head__dek">{% if zh %}两个公开项目，一个关于城市与电影，一个关于可复查的遥感工作流。它们都从研究里的一个具体麻烦开始，最后变成了可以打开、可以检查、也可以继续改的工具。{% else %}Two public projects: one about the city and its films, one about a remote-sensing workflow you can check. Both started from a concrete irritation in research and ended up as tools you can open, inspect and keep changing.{% endif %}</p>
+  </div>
+</div>
+<section class="wrap" aria-label="{% if zh %}项目列表{% else %}Project list{% endif %}">
+  {% for proj in projects %}
+  {% assign tkey = 'title_' | append: lang %}{% assign kkey = 'kicker_' | append: lang %}{% assign dkey = 'dek_' | append: lang %}
+  {% assign hkey = 'href_' | append: lang %}{% assign rail_key = 'rail_' | append: lang %}
+  <article class="row entry entry--project" id="{{ proj.id }}">
+    <div class="entry__when">
+      <strong>{{ proj[rail_key] }}</strong>
+      <span>{{ proj[kkey] }}</span>
+    </div>
+    <div class="entry__body">
+      <h3><a href="{{ proj[hkey] | relative_url }}">{{ proj[tkey] }}</a></h3>
+      <p class="entry__why">{{ proj[dkey] }}</p>
+      <ul class="link-list">
+        {% for link in proj.links %}{% assign lkey = 'label_' | append: lang %}
+        <li><a href="{{ link.url }}"{% if link.external %} rel="noopener"{% endif %}>{{ link[lkey] }} ↗</a></li>
+        {% endfor %}
+        <li><a href="{{ proj[hkey] | relative_url }}">{% if zh %}项目页{% else %}Project page{% endif %} →</a></li>
+      </ul>
+    </div>
+    <a class="entry__thumb" href="{{ proj[hkey] | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ proj.thumb | relative_url }}" alt="" width="1200" height="658" loading="lazy" decoding="async">
+      <span class="entry__thumb-note">{% if zh %}{{ proj.thumb_note_zh }}{% else %}{{ proj.thumb_note_en }}{% endif %}</span>
+    </a>
+  </article>
+  {% endfor %}
+</section>
